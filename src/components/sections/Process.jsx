@@ -73,7 +73,7 @@ function ProcessStep({ step, index, total, progress, prefersReducedMotion }) {
 
       <motion.div
         style={prefersReducedMotion ? undefined : { borderColor: cardBorder }}
-        className="rounded-2xl border border-white/10 bg-surface p-6 sm:p-8"
+        className="surface-editorial rounded-2xl border border-white/10 p-6 sm:p-8"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-display text-xl font-bold tracking-tight text-fg sm:text-2xl">
@@ -119,8 +119,23 @@ export default function Process() {
   })
 
   return (
-    <section id="process" className="scroll-mt-24 border-t border-white/10 py-24 md:py-32">
-      <Container>
+    <section
+      id="process"
+      className="scroll-mt-24 relative overflow-hidden border-t border-white/10 py-24 md:py-32"
+    >
+      <div
+        aria-hidden="true"
+        className="bg-arch-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-28 left-12 h-80 w-80 rounded-full opacity-[0.06] blur-[110px]"
+        style={{
+          background: 'radial-gradient(circle, #D4FF3F 0%, rgba(212, 255, 63, 0) 70%)',
+        }}
+      />
+
+      <Container className="relative z-10">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
             <SectionHeading
