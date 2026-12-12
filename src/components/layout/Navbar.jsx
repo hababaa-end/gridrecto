@@ -12,7 +12,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const { openBooking } = useBooking()
 
-  const sectionIds = useMemo(() => NAV_LINKS.map((link) => link.id), [])
+  const sectionIds = useMemo(() => ['top', ...NAV_LINKS.map((link) => link.id)], [])
   const activeSection = useActiveSection(sectionIds)
 
   useEffect(() => {

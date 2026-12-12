@@ -14,14 +14,26 @@ export function useActiveSection(sectionIds) {
 
     if (elements.length === 0) return undefined
 
+    const handleScroll = () => {
+      if (window.scrollY < 120) {
+        setActiveId('')
+      }
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
+        if (window.scrollY < 120) {
+          setActiveId('')
+          return
+        }
+
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
 
         if (visible.length > 0) {
-          setActiveId(visible[0].target.id)
+          const topId = visible[0].target.id
+          setActiveId(topId === 'top' ? '' : topId)
         }
       },
       {
@@ -31,8 +43,12 @@ export function useActiveSection(sectionIds) {
     )
 
     elements.forEach((el) => observer.observe(el))
+    window.addEventListener('scroll', handleScroll, { passive: true })
 
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', handleScroll)
+    }
   }, [sectionIds])
 
   return activeId

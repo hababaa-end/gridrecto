@@ -29,7 +29,7 @@ export default function FinalCta() {
 
               <h2
                 id="final-cta-heading"
-                className="mt-5 font-display text-4xl font-bold tracking-tight text-fg sm:text-5xl md:text-6xl leading-[1.04]"
+                className="mt-5 font-display text-[2rem] font-bold tracking-tight text-fg sm:text-5xl md:text-6xl leading-[1.04]"
               >
                 Have something worth building? Let&apos;s make it{' '}
                 <span className="text-lime">unforgettable.</span>

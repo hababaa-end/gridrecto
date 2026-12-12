@@ -41,7 +41,7 @@ export default function Hero() {
           <span>Available for Q1 2027 Projects</span>
         </motion.div>
 
-        <h1 className="mt-8 font-display text-5xl font-bold tracking-tight text-fg sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[0.98]">
+        <h1 className="mt-8 font-display text-[2.25rem] font-bold tracking-tight text-fg sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[1.02] sm:leading-[0.98]">
           {HEADLINE_LINES.map((line, index) => (
             <span key={line.text} className="block overflow-hidden">
               <motion.span
