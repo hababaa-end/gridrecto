@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { useBooking } from '../../context/useBooking'
 import { PROJECT_TIERS, RETAINER_TIERS } from '../../data/pricing'
-import { EASE_EDITORIAL } from '../../lib/motion'
+import { EASE_EDITORIAL, VIEWPORT_ONCE } from '../../lib/motion'
 import Button from '../ui/Button'
 import Container from '../ui/Container'
 import SectionHeading from '../ui/SectionHeading'
@@ -52,18 +52,17 @@ export default function Pricing({ onSelectTier }) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setMode(item.id)}
-                  className={`relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors cursor-pointer ${
+                  className={`relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 cursor-pointer ${
                     active ? 'text-ink' : 'text-muted hover:text-fg'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="pricing-toggle-pill"
-                      transition={
-                        prefersReducedMotion
-                          ? { duration: 0.01 }
-                          : { type: 'spring', stiffness: 380, damping: 32 }
-                      }
+                      transition={{
+                        duration: prefersReducedMotion ? 0.01 : 0.36,
+                        ease: EASE_EDITORIAL,
+                      }}
                       className="absolute inset-0 rounded-full bg-lime"
                     />
                   )}
@@ -74,75 +73,99 @@ export default function Pricing({ onSelectTier }) {
           </div>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={mode}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: prefersReducedMotion ? 0.01 : 0.25, ease: EASE_EDITORIAL }}
-            className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3"
-          >
-            {tiers.map((tier) => (
-              <div
-                key={tier.id}
-                className={`relative flex flex-col justify-between rounded-2xl border p-7 sm:p-8 transition-colors ${
-                  tier.popular
-                    ? 'border-lime/65 bg-surface shadow-[0_0_55px_-18px_rgba(212,255,63,0.22)]'
-                    : 'border-white/10 bg-surface/85 hover:border-white/20'
-                }`}
-              >
-                {tier.popular && (
-                  <span className="absolute -top-3.5 left-7 rounded-full bg-lime px-3.5 py-1 text-xs font-semibold tracking-wide text-ink">
-                    Most Popular
-                  </span>
-                )}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: prefersReducedMotion ? 0.01 : 0.55, ease: EASE_EDITORIAL }}
+          className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3"
+        >
+          {tiers.map((tier) => (
+            <div
+              key={tier.popular ? 'popular-slot' : tier.name}
+              className={`relative flex flex-col justify-between rounded-2xl border p-7 sm:p-8 transition-colors duration-300 ${
+                tier.popular
+                  ? 'border-lime/65 bg-surface shadow-[0_0_55px_-18px_rgba(212,255,63,0.22)]'
+                  : 'border-white/10 bg-surface/85 hover:border-white/20'
+              }`}
+            >
+              {tier.popular && (
+                <span className="absolute -top-3.5 left-7 rounded-full bg-lime px-3.5 py-1 text-xs font-semibold tracking-wide text-ink">
+                  Most Popular
+                </span>
+              )}
 
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-2xl font-bold tracking-tight text-fg">
-                      {tier.name}
-                    </h3>
-                    <span className="text-xs font-medium text-muted">{tier.pricePrefix}</span>
-                  </div>
-
-                  <div className="mt-5 flex items-baseline gap-1.5">
-                    <span className="font-display text-4xl font-bold tracking-tight text-fg sm:text-5xl">
-                      {tier.price}
-                    </span>
-                    <span className="text-sm text-muted">{tier.period}</span>
-                  </div>
-
-                  <p className="mt-4 text-sm leading-relaxed text-muted">{tier.description}</p>
-
-                  <ul className="mt-7 space-y-3 border-t border-white/10 pt-6">
-                    {tier.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-3 text-sm text-fg/90">
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-lime"
-                          aria-hidden="true"
-                        />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-2xl font-bold tracking-tight text-fg">
+                    {tier.name}
+                  </h3>
+                  <span className="text-xs font-medium text-muted">{tier.pricePrefix}</span>
                 </div>
 
-                <div className="mt-8 pt-2">
-                  <Button
-                    variant={tier.popular ? 'primary' : 'outline'}
-                    size="md"
-                    className="w-full"
-                    onClick={() => handleTierClick(tier)}
+                <div className="mt-5 overflow-hidden">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={`${mode}-${tier.id}`}
+                      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0.01 : 0.24,
+                        ease: EASE_EDITORIAL,
+                      }}
+                      className="flex items-baseline gap-1.5 will-change-transform"
+                    >
+                      <span className="font-display text-4xl font-bold tracking-tight text-fg sm:text-5xl">
+                        {tier.price}
+                      </span>
+                      <span className="text-sm text-muted">{tier.period}</span>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={`${mode}-${tier.id}-details`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{
+                      duration: prefersReducedMotion ? 0.01 : 0.2,
+                      ease: EASE_EDITORIAL,
+                    }}
                   >
-                    {tier.ctaLabel}
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                </div>
+                    <p className="mt-4 text-sm leading-relaxed text-muted">{tier.description}</p>
+
+                    <ul className="mt-7 space-y-3 border-t border-white/10 pt-6">
+                      {tier.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-3 text-sm text-fg/90">
+                          <Check
+                            className="mt-0.5 h-4 w-4 shrink-0 text-lime"
+                            aria-hidden="true"
+                          />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                </AnimatePresence>
               </div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+
+              <div className="mt-8 pt-2">
+                <Button
+                  variant={tier.popular ? 'primary' : 'outline'}
+                  size="md"
+                  className="w-full"
+                  onClick={() => handleTierClick(tier)}
+                >
+                  {tier.ctaLabel}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+          ))}
+        </motion.div>
 
         <p className="mt-8 text-center text-xs text-muted sm:text-sm">
           All prices in USD. Final scope and quote confirmed after the discovery call.

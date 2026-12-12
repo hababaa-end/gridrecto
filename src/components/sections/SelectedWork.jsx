@@ -10,7 +10,17 @@ import CaseStudyModal from './CaseStudyModal'
 
 export default function SelectedWork() {
   const [selectedStudy, setSelectedStudy] = useState(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
   const prefersReducedMotion = useReducedMotion()
+
+  const handleOpenStudy = (study) => {
+    setSelectedStudy(study)
+    setIsModalOpen(true)
+  }
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false)
+  }
 
   return (
     <section id="work" className="scroll-mt-24 py-24 md:py-32">
@@ -29,7 +39,7 @@ export default function SelectedWork() {
             <motion.button
               key={study.id}
               type="button"
-              onClick={() => setSelectedStudy(study)}
+              onClick={() => handleOpenStudy(study)}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_ONCE}
@@ -41,7 +51,7 @@ export default function SelectedWork() {
               aria-label={`Open ${study.client} case study`}
               className={`group relative flex flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-surface text-left transition-colors duration-300 hover:border-white/25 cursor-pointer ${study.bentoClass}`}
             >
-              <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:group-hover:scale-100">
+              <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                 <SmartImage
                   src={study.image}
                   alt={`${study.client} project preview`}
@@ -72,9 +82,10 @@ export default function SelectedWork() {
 
                 <span
                   aria-hidden="true"
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-fg backdrop-blur-md transition-all duration-300 group-hover:border-lime group-hover:bg-lime group-hover:text-ink"
+                  className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-ink/80 text-fg backdrop-blur-md transition-colors duration-300 group-hover:border-lime group-hover:bg-lime group-hover:text-ink"
                 >
-                  <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="h-5 w-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-6 group-hover:-translate-y-6 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
+                  <ArrowUpRight className="absolute h-5 w-5 -translate-x-6 translate-y-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:translate-y-0 motion-reduce:hidden" />
                 </span>
               </div>
             </motion.button>
@@ -82,7 +93,11 @@ export default function SelectedWork() {
         </div>
       </Container>
 
-      <CaseStudyModal study={selectedStudy} onClose={() => setSelectedStudy(null)} />
+      <CaseStudyModal
+        study={selectedStudy}
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+      />
     </section>
   )
 }

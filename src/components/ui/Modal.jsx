@@ -29,7 +29,7 @@ export default function Modal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0.01 : 0.2 }}
+            transition={{ duration: prefersReducedMotion ? 0.01 : 0.28, ease: EASE_EDITORIAL }}
             className="fixed inset-0 bg-black/80 backdrop-blur-md"
             aria-hidden="true"
             onClick={onClose}
@@ -41,11 +41,15 @@ export default function Modal({
             aria-modal="true"
             aria-labelledby={titleId}
             tabIndex={-1}
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.98 }}
+            initial={
+              prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.965 }
+            }
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: prefersReducedMotion ? 0.01 : 0.28, ease: EASE_EDITORIAL }}
-            className={`relative z-10 w-full ${maxWidthClass} max-h-[92dvh] sm:max-h-[88dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-white/15 bg-surface text-fg shadow-2xl outline-none`}
+            exit={
+              prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.975 }
+            }
+            transition={{ duration: prefersReducedMotion ? 0.01 : 0.34, ease: EASE_EDITORIAL }}
+            className={`relative z-10 w-full ${maxWidthClass} max-h-[92dvh] sm:max-h-[88dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-white/15 bg-surface text-fg shadow-2xl outline-none will-change-transform`}
           >
             <button
               type="button"

@@ -4,7 +4,7 @@ import Button from '../ui/Button'
 import Modal from '../ui/Modal'
 import SmartImage from '../ui/SmartImage'
 
-export default function CaseStudyModal({ study, onClose }) {
+export default function CaseStudyModal({ study, isOpen, onClose }) {
   const { openBooking } = useBooking()
 
   const handleSimilarProject = () => {
@@ -15,7 +15,7 @@ export default function CaseStudyModal({ study, onClose }) {
 
   return (
     <Modal
-      isOpen={Boolean(study)}
+      isOpen={isOpen ?? Boolean(study)}
       onClose={onClose}
       titleId="case-study-modal-title"
       maxWidthClass="max-w-3xl"

@@ -1,4 +1,6 @@
 import { forwardRef } from 'react'
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { useFinePointer } from '../../hooks/useFinePointer'
 
 const VARIANTS = {
   primary:
@@ -14,12 +16,62 @@ const SIZES = {
   lg: 'px-7 py-3.5 text-base gap-2.5',
 }
 
+const MAGNETIC_SPRING = {
+  stiffness: 260,
+  damping: 24,
+  mass: 0.35,
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value))
+}
+
 const Button = forwardRef(function Button(
-  { variant = 'primary', size = 'md', href, className = '', type = 'button', children, ...props },
+  {
+    variant = 'primary',
+    size = 'md',
+    href,
+    className = '',
+    type = 'button',
+    disabled = false,
+    onMouseMove,
+    onMouseLeave,
+    children,
+    ...props
+  },
   ref
 ) {
+  const prefersReducedMotion = useReducedMotion()
+  const isFinePointer = useFinePointer()
+  const isPrimary = variant === 'primary'
+  const magneticEnabled = isPrimary && isFinePointer && !prefersReducedMotion && !disabled
+
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+  const springX = useSpring(x, MAGNETIC_SPRING)
+  const springY = useSpring(y, MAGNETIC_SPRING)
+
+  const handleMouseMove = (event) => {
+    if (magneticEnabled) {
+      const rect = event.currentTarget.getBoundingClientRect()
+      const offsetX = clamp((event.clientX - (rect.left + rect.width / 2)) * 0.14, -6, 6)
+      const offsetY = clamp((event.clientY - (rect.top + rect.height / 2)) * 0.14, -4, 4)
+      x.set(offsetX)
+      y.set(offsetY)
+    }
+    onMouseMove?.(event)
+  }
+
+  const handleMouseLeave = (event) => {
+    if (magneticEnabled) {
+      x.set(0)
+      y.set(0)
+    }
+    onMouseLeave?.(event)
+  }
+
   const classes = [
-    'inline-flex items-center justify-center rounded-full transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none whitespace-nowrap',
+    'group relative inline-flex items-center justify-center overflow-hidden rounded-full transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none whitespace-nowrap',
     VARIANTS[variant] || VARIANTS.primary,
     SIZES[size] || SIZES.md,
     className,
@@ -27,18 +79,51 @@ const Button = forwardRef(function Button(
     .filter(Boolean)
     .join(' ')
 
+  const content = (
+    <>
+      {isPrimary && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -translate-x-[135%] skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/55 to-transparent transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[135%] motion-reduce:hidden"
+        />
+      )}
+      <span className="relative z-10 inline-flex items-center justify-center gap-[inherit]">
+        {children}
+      </span>
+    </>
+  )
+
+  const motionStyle = magneticEnabled ? { x: springX, y: springY } : undefined
+
   if (href) {
     return (
-      <a ref={ref} href={href} className={classes} {...props}>
-        {children}
-      </a>
+      <motion.a
+        ref={ref}
+        href={href}
+        style={motionStyle}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className={classes}
+        {...props}
+      >
+        {content}
+      </motion.a>
     )
   }
 
   return (
-    <button ref={ref} type={type} className={classes} {...props}>
-      {children}
-    </button>
+    <motion.button
+      ref={ref}
+      type={type}
+      disabled={disabled}
+      style={motionStyle}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={classes}
+      {...props}
+    >
+      {content}
+    </motion.button>
   )
 })
 

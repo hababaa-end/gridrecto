@@ -1,30 +1,95 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'framer-motion'
 import { ArrowDownRight, Calendar } from 'lucide-react'
 import { useBooking } from '../../context/useBooking'
 import { STUDIO_METRICS } from '../../data/metrics'
+import { useFinePointer } from '../../hooks/useFinePointer'
 import { EASE_EDITORIAL } from '../../lib/motion'
 import Button from '../ui/Button'
 import Container from '../ui/Container'
 
 const HEADLINE_LINES = [
-  { text: 'Digital products,', accent: false },
-  { text: 'brands & motion', accent: false },
+  { text: 'Digital products,' },
+  { text: 'brands & motion' },
   { text: 'built to be', accentText: 'remembered.' },
 ]
+
+const SPOTLIGHT_SPRING = {
+  stiffness: 220,
+  damping: 36,
+  mass: 0.5,
+}
 
 export default function Hero() {
   const { openBooking } = useBooking()
   const prefersReducedMotion = useReducedMotion()
+  const isFinePointer = useFinePointer()
+  const spotlightEnabled = isFinePointer && !prefersReducedMotion
+
+  const mouseX = useMotionValue(-999)
+  const mouseY = useMotionValue(-999)
+  const spotlightOpacity = useMotionValue(0)
+
+  const smoothX = useSpring(mouseX, SPOTLIGHT_SPRING)
+  const smoothY = useSpring(mouseY, SPOTLIGHT_SPRING)
+  const smoothOpacity = useSpring(spotlightOpacity, { stiffness: 180, damping: 32 })
+
+  const spotlightBg = useMotionTemplate`radial-gradient(620px circle at ${smoothX}px ${smoothY}px, rgba(212, 255, 63, 0.11), transparent 68%)`
+
+  const handleMouseMove = (event) => {
+    if (!spotlightEnabled) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    mouseX.set(event.clientX - rect.left)
+    mouseY.set(event.clientY - rect.top)
+    spotlightOpacity.set(1)
+  }
+
+  const handleMouseEnter = (event) => {
+    if (!spotlightEnabled) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    mouseX.set(event.clientX - rect.left)
+    mouseY.set(event.clientY - rect.top)
+    spotlightOpacity.set(1)
+  }
+
+  const handleMouseLeave = () => {
+    if (!spotlightEnabled) return
+    spotlightOpacity.set(0)
+  }
 
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28">
+    <section
+      id="top"
+      onMouseMove={spotlightEnabled ? handleMouseMove : undefined}
+      onMouseEnter={spotlightEnabled ? handleMouseEnter : undefined}
+      onMouseLeave={spotlightEnabled ? handleMouseLeave : undefined}
+      className="relative overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28"
+    >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-[540px] w-[820px] -translate-x-1/2 rounded-full opacity-[0.08] blur-[120px]"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[540px] w-[820px] -translate-x-1/2 rounded-full opacity-[0.07] blur-[120px]"
         style={{
           background: 'radial-gradient(circle, #D4FF3F 0%, rgba(212, 255, 63, 0) 70%)',
         }}
       />
+
+      {spotlightEnabled && (
+        <motion.div
+          aria-hidden="true"
+          data-testid="hero-spotlight"
+          style={{
+            background: spotlightBg,
+            opacity: smoothOpacity,
+          }}
+          className="pointer-events-none absolute inset-0 z-0"
+        />
+      )}
+
       <div aria-hidden="true" className="bg-grain pointer-events-none absolute inset-0" />
 
       <Container className="relative z-10">
@@ -43,14 +108,14 @@ export default function Hero() {
 
         <h1 className="mt-8 font-display text-[2.25rem] font-bold tracking-tight text-fg sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[1.02] sm:leading-[0.98]">
           {HEADLINE_LINES.map((line, index) => (
-            <span key={line.text} className="block overflow-hidden">
+            <span key={line.text} className="block overflow-hidden pb-1.5 -mb-1.5">
               <motion.span
-                className="block"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: '100%' }}
-                animate={{ opacity: 1, y: 0 }}
+                className="block will-change-transform"
+                initial={prefersReducedMotion ? false : { y: '115%', opacity: 0.001 }}
+                animate={{ y: '0%', opacity: 1 }}
                 transition={{
-                  duration: prefersReducedMotion ? 0.01 : 0.65,
-                  delay: prefersReducedMotion ? 0 : 0.08 + index * 0.09,
+                  duration: prefersReducedMotion ? 0.01 : 0.78,
+                  delay: prefersReducedMotion ? 0 : 0.08 + index * 0.11,
                   ease: EASE_EDITORIAL,
                 }}
               >
@@ -66,7 +131,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{
             duration: prefersReducedMotion ? 0.01 : 0.6,
-            delay: prefersReducedMotion ? 0 : 0.34,
+            delay: prefersReducedMotion ? 0 : 0.38,
             ease: EASE_EDITORIAL,
           }}
           className="mt-8 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end"
@@ -93,7 +158,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{
             duration: prefersReducedMotion ? 0.01 : 0.6,
-            delay: prefersReducedMotion ? 0 : 0.46,
+            delay: prefersReducedMotion ? 0 : 0.48,
             ease: EASE_EDITORIAL,
           }}
           className="mt-16 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 md:mt-24 lg:grid-cols-4 lg:gap-8"
