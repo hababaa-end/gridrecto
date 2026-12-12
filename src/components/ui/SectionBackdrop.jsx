@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { assetUrl } from '../../lib/assetUrl'
 
 export default function SectionBackdrop({
   src,
@@ -14,7 +15,7 @@ export default function SectionBackdrop({
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <img
-        src={src}
+        src={assetUrl(src)}
         alt=""
         loading={eager ? 'eager' : 'lazy'}
         onError={() => setFailed(true)}

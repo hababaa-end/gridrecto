@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { assetUrl } from '../../lib/assetUrl'
 
 const DEFAULT_FALLBACK =
   'radial-gradient(circle at 30% 25%, rgba(212, 255, 63, 0.16), transparent 55%), linear-gradient(135deg, #18181f 0%, #0A0A0C 100%)'
@@ -12,6 +13,7 @@ export default function SmartImage({
 }) {
   const [hasError, setHasError] = useState(!src)
   const [isLoaded, setIsLoaded] = useState(false)
+  const resolvedSrc = assetUrl(src)
 
   if (hasError || !src) {
     return (
@@ -40,7 +42,7 @@ export default function SmartImage({
       style={{ background: fallback }}
     >
       <img
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         onLoad={() => setIsLoaded(true)}

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { NAV_LINKS, SOCIAL_LINKS, STUDIO_EMAIL } from '../../data/navigation'
+import { assetUrl } from '../../lib/assetUrl'
 import Container from '../ui/Container'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -66,7 +67,7 @@ export default function Footer() {
                           className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-surface transition-colors duration-200 group-hover:border-lime/60 group-hover:bg-lime/15"
                         >
                           <img
-                            src={social.icon}
+                            src={assetUrl(social.icon)}
                             alt=""
                             loading="lazy"
                             className="h-3.5 w-3.5 object-contain brightness-0 invert opacity-80 transition-opacity duration-200 group-hover:opacity-100"

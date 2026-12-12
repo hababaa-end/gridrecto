@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Quote } from 'lucide-react'
 import { TESTIMONIALS } from '../../data/testimonials'
+import { assetUrl } from '../../lib/assetUrl'
 import { EASE_EDITORIAL, VIEWPORT_ONCE } from '../../lib/motion'
 import Container from '../ui/Container'
 import SectionHeading from '../ui/SectionHeading'
@@ -23,7 +24,7 @@ function ClientAvatar({ src, alt, initials }) {
   return (
     <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-white/15 bg-surface transition-colors duration-300 group-hover:border-lime/50">
       <img
-        src={src}
+        src={assetUrl(src)}
         alt={alt}
         loading="lazy"
         onError={() => setHasError(true)}
