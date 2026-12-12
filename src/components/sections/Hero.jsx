@@ -12,6 +12,7 @@ import { useFinePointer } from '../../hooks/useFinePointer'
 import { EASE_EDITORIAL } from '../../lib/motion'
 import Button from '../ui/Button'
 import Container from '../ui/Container'
+import SectionBackdrop from '../ui/SectionBackdrop'
 
 const HEADLINE_LINES = [
   { text: 'Digital products,' },
@@ -70,6 +71,18 @@ export default function Hero() {
       onMouseLeave={spotlightEnabled ? handleMouseLeave : undefined}
       className="relative overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28"
     >
+      <SectionBackdrop
+        src="/images/backgrounds/hero-obsidian-waves.webp"
+        opacityClass="opacity-45"
+        leftFade
+        eager
+      />
+
+      <div
+        aria-hidden="true"
+        className="bg-arch-grid pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_75%_55%_at_50%_18%,black,transparent)]"
+      />
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 left-1/2 h-[540px] w-[820px] -translate-x-1/2 rounded-full opacity-[0.07] blur-[120px]"
@@ -89,8 +102,6 @@ export default function Hero() {
           className="pointer-events-none absolute inset-0 z-0"
         />
       )}
-
-      <div aria-hidden="true" className="bg-grain pointer-events-none absolute inset-0" />
 
       <Container className="relative z-10">
         <motion.div

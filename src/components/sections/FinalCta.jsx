@@ -4,6 +4,7 @@ import { STUDIO_EMAIL } from '../../data/navigation'
 import Button from '../ui/Button'
 import Container from '../ui/Container'
 import Reveal from '../ui/Reveal'
+import SectionBackdrop from '../ui/SectionBackdrop'
 
 export default function FinalCta() {
   const { openBooking } = useBooking()
@@ -12,7 +13,16 @@ export default function FinalCta() {
     <section aria-labelledby="final-cta-heading" className="border-t border-white/10 py-24 md:py-32">
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-surface px-6 py-14 sm:px-12 sm:py-20 md:px-16">
+          <div className="surface-editorial relative overflow-hidden rounded-3xl border border-white/15 px-6 py-14 sm:px-12 sm:py-20 md:px-16">
+            <SectionBackdrop
+              src="/images/backgrounds/cta-metallic-fold.webp"
+              opacityClass="opacity-50"
+              leftFade
+            />
+            <div
+              aria-hidden="true"
+              className="bg-dot-matrix pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(circle_at_82%_45%,black,transparent_65%)]"
+            />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full opacity-20 blur-[90px]"

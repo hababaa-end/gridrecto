@@ -6,6 +6,7 @@ import { PROJECT_TIERS, RETAINER_TIERS } from '../../data/pricing'
 import { EASE_EDITORIAL, VIEWPORT_ONCE } from '../../lib/motion'
 import Button from '../ui/Button'
 import Container from '../ui/Container'
+import SectionBackdrop from '../ui/SectionBackdrop'
 import SectionHeading from '../ui/SectionHeading'
 
 const MODES = [
@@ -30,8 +31,20 @@ export default function Pricing({ onSelectTier }) {
   }
 
   return (
-    <section id="pricing" className="scroll-mt-24 border-t border-white/10 py-24 md:py-32">
-      <Container>
+    <section
+      id="pricing"
+      className="scroll-mt-24 relative overflow-hidden border-t border-white/10 py-24 md:py-32"
+    >
+      <SectionBackdrop
+        src="/images/backgrounds/pricing-architectural-ridges.webp"
+        opacityClass="opacity-35"
+      />
+      <div
+        aria-hidden="true"
+        className="bg-dot-matrix pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_55%,black,transparent)]"
+      />
+
+      <Container className="relative z-10">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading
             eyebrow="Engagement Models"
@@ -85,8 +98,8 @@ export default function Pricing({ onSelectTier }) {
               key={tier.popular ? 'popular-slot' : tier.name}
               className={`relative flex flex-col justify-between rounded-2xl border p-7 sm:p-8 transition-colors duration-300 ${
                 tier.popular
-                  ? 'border-lime/65 bg-surface shadow-[0_0_55px_-18px_rgba(212,255,63,0.22)]'
-                  : 'border-white/10 bg-surface/85 hover:border-white/20'
+                  ? 'surface-editorial-lime border-lime/65'
+                  : 'surface-editorial border-white/10 hover:border-white/20'
               }`}
             >
               {tier.popular && (

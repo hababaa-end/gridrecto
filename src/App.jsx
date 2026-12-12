@@ -16,9 +16,13 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BookingProvider>
-        <div className="min-h-screen bg-ink text-fg">
+        <div className="relative min-h-screen bg-ink text-fg">
+          <div
+            aria-hidden="true"
+            className="bg-grain pointer-events-none fixed inset-0 z-30 opacity-[0.025]"
+          />
           <Navbar />
-          <main>
+          <main className="relative z-10">
             <Hero />
             <Marquee />
             <SelectedWork />

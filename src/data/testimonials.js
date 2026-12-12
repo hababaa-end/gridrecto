@@ -7,6 +7,7 @@ export const TESTIMONIALS = [
     role: 'VP of Product',
     company: 'Veltrix AI',
     initials: 'ML',
+    avatar: '/images/avatars/maya-lindqvist.webp',
   },
   {
     id: 'claire-aurelia',
@@ -16,6 +17,8 @@ export const TESTIMONIALS = [
     role: 'Founder',
     company: 'Aurelia Botanicals',
     initials: 'CB',
+    // Add '/images/avatars/claire-beaumont.webp' once generated or provided
+    avatar: '',
   },
   {
     id: 'henrik-nordic',
@@ -25,5 +28,6 @@ export const TESTIMONIALS = [
     role: 'Co-Founder',
     company: 'Nordic Roast Co.',
     initials: 'HS',
+    avatar: '/images/avatars/henrik-solberg.webp',
   },
 ]
