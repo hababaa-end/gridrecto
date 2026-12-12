@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { BUDGET_OPTIONS, SERVICE_OPTIONS } from '../../data/pricing'
 import {
@@ -44,14 +44,6 @@ export default function BookingForm({ preset, onSuccess, submitFn }) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const errorSummaryRef = useRef(null)
-
-  useEffect(() => {
-    setValues((prev) => ({
-      ...prev,
-      service: preset?.service || prev.service,
-      budget: preset?.budget || prev.budget,
-    }))
-  }, [preset])
 
   const updateField = (field, value) => {
     const nextValues = { ...values, [field]: value }

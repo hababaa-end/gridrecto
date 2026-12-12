@@ -1,5 +1,5 @@
 import { ArrowUpRight, Calendar, Mail } from 'lucide-react'
-import { useBooking } from '../../context/BookingContext'
+import { useBooking } from '../../context/useBooking'
 import { STUDIO_EMAIL } from '../../data/navigation'
 import Button from '../ui/Button'
 import Container from '../ui/Container'

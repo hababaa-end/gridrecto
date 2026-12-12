@@ -1,6 +1,5 @@
-import { createContext, useCallback, useContext, useState } from 'react'
-
-const BookingContext = createContext(null)
+import { useCallback, useState } from 'react'
+import { BookingContext } from './useBooking'
 
 const EMPTY_PRESET = {
   service: '',
@@ -29,12 +28,4 @@ export function BookingProvider({ children }) {
       {children}
     </BookingContext.Provider>
   )
-}
-
-export function useBooking() {
-  const ctx = useContext(BookingContext)
-  if (!ctx) {
-    throw new Error('useBooking must be used inside BookingProvider')
-  }
-  return ctx
 }

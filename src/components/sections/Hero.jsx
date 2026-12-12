@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDownRight, Calendar } from 'lucide-react'
-import { useBooking } from '../../context/BookingContext'
+import { useBooking } from '../../context/useBooking'
 import { STUDIO_METRICS } from '../../data/metrics'
 import { EASE_EDITORIAL } from '../../lib/motion'
 import Button from '../ui/Button'

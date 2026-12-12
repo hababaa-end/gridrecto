@@ -2,9 +2,9 @@ import { ArrowUpRight } from 'lucide-react'
 import { NAV_LINKS, SOCIAL_LINKS, STUDIO_EMAIL } from '../../data/navigation'
 import Container from '../ui/Container'
 
-export default function Footer() {
-  const year = new Date().getFullYear()
+const CURRENT_YEAR = new Date().getFullYear()
 
+export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-ink py-14 md:py-16">
       <Container>
@@ -74,7 +74,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Kova Studio. All rights reserved.</p>
+          <p>© {CURRENT_YEAR} Kova Studio. All rights reserved.</p>
           <p>Concept studio portfolio showcase.</p>
         </div>
       </Container>

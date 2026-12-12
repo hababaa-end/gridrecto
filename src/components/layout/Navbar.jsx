@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Menu } from 'lucide-react'
-import { useBooking } from '../../context/BookingContext'
+import { useBooking } from '../../context/useBooking'
 import { NAV_LINKS } from '../../data/navigation'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import Button from '../ui/Button'

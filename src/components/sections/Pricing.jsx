@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Check } from 'lucide-react'
-import { useBooking } from '../../context/BookingContext'
+import { useBooking } from '../../context/useBooking'
 import { PROJECT_TIERS, RETAINER_TIERS } from '../../data/pricing'
 import { EASE_EDITORIAL } from '../../lib/motion'
 import Button from '../ui/Button'

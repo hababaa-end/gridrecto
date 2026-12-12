@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { useBooking } from '../../context/BookingContext'
+import { useState } from 'react'
+import { useBooking } from '../../context/useBooking'
 import { submitBooking } from '../../lib/submitBooking'
 import Modal from '../ui/Modal'
 import BookingForm from './BookingForm'
@@ -9,22 +9,21 @@ export default function BookingModal() {
   const { isOpen, preset, closeBooking } = useBooking()
   const [submittedName, setSubmittedName] = useState('')
 
-  useEffect(() => {
-    if (!isOpen) {
-      setSubmittedName('')
-    }
-  }, [isOpen])
+  const handleClose = () => {
+    setSubmittedName('')
+    closeBooking()
+  }
 
   return (
     <Modal
       isOpen={isOpen}
-      onClose={closeBooking}
+      onClose={handleClose}
       titleId="booking-modal-title"
       maxWidthClass="max-w-2xl"
     >
       <div className="clear-both p-6 sm:p-8 md:p-10">
         {submittedName ? (
-          <BookingSuccess firstName={submittedName} onDone={closeBooking} />
+          <BookingSuccess firstName={submittedName} onDone={handleClose} />
         ) : (
           <>
             <div className="mb-7 pr-10">
@@ -44,6 +43,7 @@ export default function BookingModal() {
             </div>
 
             <BookingForm
+              key={`${preset.service}-${preset.budget}`}
               preset={preset}
               submitFn={submitBooking}
               onSuccess={(firstName) => setSubmittedName(firstName)}

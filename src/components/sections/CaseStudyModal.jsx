@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { useBooking } from '../../context/BookingContext'
+import { useBooking } from '../../context/useBooking'
 import Button from '../ui/Button'
 import Modal from '../ui/Modal'
 import SmartImage from '../ui/SmartImage'
