@@ -1,0 +1,153 @@
+import { useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight, Check } from 'lucide-react'
+import { useBooking } from '../../context/BookingContext'
+import { PROJECT_TIERS, RETAINER_TIERS } from '../../data/pricing'
+import { EASE_EDITORIAL } from '../../lib/motion'
+import Button from '../ui/Button'
+import Container from '../ui/Container'
+import SectionHeading from '../ui/SectionHeading'
+
+const MODES = [
+  { id: 'project', label: 'Project-Based' },
+  { id: 'retainer', label: 'Monthly Retainer' },
+]
+
+export default function Pricing({ onSelectTier }) {
+  const [mode, setMode] = useState('project')
+  const { openBooking } = useBooking()
+  const prefersReducedMotion = useReducedMotion()
+
+  const tiers = mode === 'project' ? PROJECT_TIERS : RETAINER_TIERS
+
+  const handleTierClick = (tier) => {
+    const payload = {
+      budget: tier.budgetValue,
+      service: tier.serviceValue,
+    }
+    onSelectTier?.(payload)
+    openBooking(payload)
+  }
+
+  return (
+    <section id="pricing" className="scroll-mt-24 border-t border-white/10 py-24 md:py-32">
+      <Container>
+        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+          <SectionHeading
+            eyebrow="Engagement Models"
+            title="Clear pricing built around how teams ship."
+            description="Choose a fixed-scope sprint for a focused launch, or book ongoing senior bandwidth with a flexible monthly retainer."
+          />
+
+          <div
+            role="group"
+            aria-label="Engagement pricing mode"
+            className="inline-flex rounded-full border border-white/15 bg-surface p-1.5"
+          >
+            {MODES.map((item) => {
+              const active = mode === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setMode(item.id)}
+                  className={`relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors cursor-pointer ${
+                    active ? 'text-ink' : 'text-muted hover:text-fg'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="pricing-toggle-pill"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0.01 }
+                          : { type: 'spring', stiffness: 380, damping: 32 }
+                      }
+                      className="absolute inset-0 rounded-full bg-lime"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={mode}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: prefersReducedMotion ? 0.01 : 0.25, ease: EASE_EDITORIAL }}
+            className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3"
+          >
+            {tiers.map((tier) => (
+              <div
+                key={tier.id}
+                className={`relative flex flex-col justify-between rounded-2xl border p-7 sm:p-8 transition-colors ${
+                  tier.popular
+                    ? 'border-lime/65 bg-surface shadow-[0_0_55px_-18px_rgba(212,255,63,0.22)]'
+                    : 'border-white/10 bg-surface/85 hover:border-white/20'
+                }`}
+              >
+                {tier.popular && (
+                  <span className="absolute -top-3.5 left-7 rounded-full bg-lime px-3.5 py-1 text-xs font-semibold tracking-wide text-ink">
+                    Most Popular
+                  </span>
+                )}
+
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-2xl font-bold tracking-tight text-fg">
+                      {tier.name}
+                    </h3>
+                    <span className="text-xs font-medium text-muted">{tier.pricePrefix}</span>
+                  </div>
+
+                  <div className="mt-5 flex items-baseline gap-1.5">
+                    <span className="font-display text-4xl font-bold tracking-tight text-fg sm:text-5xl">
+                      {tier.price}
+                    </span>
+                    <span className="text-sm text-muted">{tier.period}</span>
+                  </div>
+
+                  <p className="mt-4 text-sm leading-relaxed text-muted">{tier.description}</p>
+
+                  <ul className="mt-7 space-y-3 border-t border-white/10 pt-6">
+                    {tier.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3 text-sm text-fg/90">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-lime"
+                          aria-hidden="true"
+                        />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8 pt-2">
+                  <Button
+                    variant={tier.popular ? 'primary' : 'outline'}
+                    size="md"
+                    className="w-full"
+                    onClick={() => handleTierClick(tier)}
+                  >
+                    {tier.ctaLabel}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+
+        <p className="mt-8 text-center text-xs text-muted sm:text-sm">
+          All prices in USD. Final scope and quote confirmed after the discovery call.
+        </p>
+      </Container>
+    </section>
+  )
+}
