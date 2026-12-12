@@ -58,8 +58,21 @@ export default function Footer() {
                       href={social.href}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="group inline-flex items-center gap-1.5 text-sm text-fg/85 transition-colors hover:text-lime"
+                      className="group inline-flex items-center gap-2.5 text-sm text-fg/85 transition-colors hover:text-lime"
                     >
+                      {social.icon && (
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-surface transition-colors duration-200 group-hover:border-lime/60 group-hover:bg-lime/15"
+                        >
+                          <img
+                            src={social.icon}
+                            alt=""
+                            loading="lazy"
+                            className="h-3.5 w-3.5 object-contain brightness-0 invert opacity-80 transition-opacity duration-200 group-hover:opacity-100"
+                          />
+                        </span>
+                      )}
                       <span>{social.label}</span>
                       <ArrowUpRight
                         className="h-3.5 w-3.5 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime"

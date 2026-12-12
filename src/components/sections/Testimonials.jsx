@@ -1,9 +1,37 @@
+import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Quote } from 'lucide-react'
 import { TESTIMONIALS } from '../../data/testimonials'
 import { EASE_EDITORIAL, VIEWPORT_ONCE } from '../../lib/motion'
 import Container from '../ui/Container'
 import SectionHeading from '../ui/SectionHeading'
+
+function ClientAvatar({ src, alt, initials }) {
+  const [hasError, setHasError] = useState(!src)
+
+  if (!src || hasError) {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-lime/30 bg-lime/15 font-display text-xs font-bold text-lime"
+      >
+        {initials}
+      </div>
+    )
+  }
+
+  return (
+    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-white/15 bg-surface transition-colors duration-300 group-hover:border-lime/50">
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onError={() => setHasError(true)}
+        className="h-full w-full object-cover object-top"
+      />
+    </div>
+  )
+}
 
 export default function Testimonials() {
   const prefersReducedMotion = useReducedMotion()
@@ -41,7 +69,7 @@ export default function Testimonials() {
                 delay: prefersReducedMotion ? 0 : index * 0.08,
                 ease: EASE_EDITORIAL,
               }}
-              className="surface-editorial flex flex-col justify-between rounded-2xl border border-white/10 p-7 transition-colors duration-300 hover:border-white/20 sm:p-8"
+              className="group surface-editorial flex flex-col justify-between rounded-2xl border border-white/10 p-7 transition-colors duration-300 hover:border-white/20 sm:p-8"
             >
               <div>
                 <Quote className="h-6 w-6 text-lime/70" aria-hidden="true" />
@@ -51,12 +79,11 @@ export default function Testimonials() {
               </div>
 
               <figcaption className="mt-8 flex items-center gap-3.5 border-t border-white/10 pt-5">
-                <div
-                  aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-lime/30 bg-lime/15 font-display text-xs font-bold text-lime"
-                >
-                  {item.initials}
-                </div>
+                <ClientAvatar
+                  src={item.avatar}
+                  alt={`${item.author}, ${item.role} at ${item.company}`}
+                  initials={item.initials}
+                />
                 <div>
                   <div className="text-sm font-semibold text-fg">{item.author}</div>
                   <div className="text-xs text-muted">

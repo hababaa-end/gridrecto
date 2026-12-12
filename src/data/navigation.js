@@ -6,10 +6,10 @@ export const NAV_LINKS = [
 ]
 
 export const SOCIAL_LINKS = [
-  { label: 'Instagram', href: 'https://instagram.com' },
-  { label: 'Dribbble', href: 'https://dribbble.com' },
-  { label: 'LinkedIn', href: 'https://linkedin.com' },
-  { label: 'Behance', href: 'https://behance.net' },
+  { label: 'Instagram', href: 'https://instagram.com', icon: '/images/social/instagram.png' },
+  { label: 'Dribbble', href: 'https://dribbble.com', icon: '/images/social/dribbble.png' },
+  { label: 'LinkedIn', href: 'https://linkedin.com', icon: '/images/social/linkedin.png' },
+  { label: 'Behance', href: 'https://behance.net', icon: '/images/social/behance.png' },
 ]
 
 export const STUDIO_EMAIL = 'hello@kovastudio.co'
