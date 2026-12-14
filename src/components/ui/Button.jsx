@@ -70,8 +70,11 @@ const Button = forwardRef(function Button(
     onMouseLeave?.(event)
   }
 
+  const hasDisplayHidden = /\bhidden\b/.test(className)
+
   const classes = [
-    'group relative inline-flex items-center justify-center overflow-hidden rounded-full transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none whitespace-nowrap',
+    'group relative items-center justify-center overflow-hidden rounded-full transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none whitespace-nowrap',
+    hasDisplayHidden ? '' : 'inline-flex',
     VARIANTS[variant] || VARIANTS.primary,
     SIZES[size] || SIZES.md,
     className,

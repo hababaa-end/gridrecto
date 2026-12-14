@@ -9,6 +9,9 @@ describe('GridRecto branding', () => {
     const navHomeLink = screen.getByRole('link', { name: 'GridRecto home' })
     expect(navHomeLink).toHaveTextContent('GRID.')
 
+    const desktopCtaWrapper = screen.getByRole('button', { name: 'Start a Project' }).parentElement
+    expect(desktopCtaWrapper).toHaveClass('hidden', 'md:block')
+
     expect(screen.getByText(/GridRecto\. All rights reserved\./i)).toBeInTheDocument()
     expect(screen.getAllByText('hello@gridrecto.co').length).toBeGreaterThanOrEqual(1)
     expect(container.textContent).not.toMatch(/kova/i)

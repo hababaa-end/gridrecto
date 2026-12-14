@@ -74,14 +74,11 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Button
-              variant="primary"
-              size="sm"
-              className="hidden md:inline-flex"
-              onClick={() => openBooking()}
-            >
-              Start a Project
-            </Button>
+            <div className="hidden md:block">
+              <Button variant="primary" size="sm" onClick={() => openBooking()}>
+                Start a Project
+              </Button>
+            </div>
 
             <button
               type="button"
