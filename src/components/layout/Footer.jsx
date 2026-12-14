@@ -15,7 +15,7 @@ export default function Footer() {
               href="#top"
               className="inline-block font-display text-2xl font-bold tracking-tight text-fg"
             >
-              KOVA<span className="text-lime">.</span>
+              GridRecto<span className="text-lime">.</span>
             </a>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
               Independent digital product, brand, and motion studio partnering with ambitious
@@ -88,7 +88,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {CURRENT_YEAR} Kova Studio. All rights reserved.</p>
+          <p>© {CURRENT_YEAR} GridRecto. All rights reserved.</p>
           <p>Concept studio portfolio showcase.</p>
         </div>
       </Container>

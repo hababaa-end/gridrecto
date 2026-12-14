@@ -1,16 +1,25 @@
-# React + Vite
+# GridRecto
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Dark editorial landing page for **GridRecto** — Digital Product, Brand & Motion Studio.
 
-Currently, two official plugins are available:
+## Tech Stack
+- React + Vite
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- Framer Motion
+- Lucide React
+- Vitest + Testing Library
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local Development
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Scripts
+- `npm run dev` — start local Vite dev server
+- `npm run test:run` — run unit and integration tests
+- `npm run lint` — run oxlint checks
+- `npm run build` — build production bundle into `dist/`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Assets
+Custom portfolio covers, background textures, client portrait avatars, and social icons are stored in `public/images/` (see `public/images/README.md`).

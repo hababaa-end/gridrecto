@@ -43,10 +43,10 @@ export default function Navbar() {
           <a
             href="#top"
             onClick={scrollToTop}
-            aria-label="Kova Studio home"
+            aria-label="GridRecto home"
             className="font-display text-2xl font-bold tracking-tight text-fg transition-opacity hover:opacity-85"
           >
-            KOVA<span className="text-lime">.</span>
+            GRID<span className="text-lime">.</span>
           </a>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">

@@ -93,7 +93,7 @@ export const RETAINER_TIERS = [
       'Weekly live sprint check-in',
       'Direct Slack channel with your lead designer',
     ],
-    ctaLabel: 'Partner with Kova',
+    ctaLabel: 'Partner with GridRecto',
   },
   {
     id: 'embedded',

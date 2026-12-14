@@ -34,9 +34,10 @@ export default function MobileMenu({ isOpen, onClose, onStartProject }) {
             <a
               href="#top"
               onClick={onClose}
+              aria-label="GridRecto home"
               className="font-display text-2xl font-bold tracking-tight text-fg"
             >
-              KOVA<span className="text-lime">.</span>
+              GRID<span className="text-lime">.</span>
             </a>
             <button
               type="button"

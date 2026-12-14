@@ -2,7 +2,7 @@ export const TESTIMONIALS = [
   {
     id: 'maya-veltrix',
     quote:
-      'Kova untangled two years of messy product UI in six weeks. Trial teams started getting real value in their first session, and our engineers actually love using the new design system.',
+      'GridRecto untangled two years of messy product UI in six weeks. Trial teams started getting real value in their first session, and our engineers actually love using the new design system.',
     author: 'Maya Lindqvist',
     role: 'VP of Product',
     company: 'Veltrix AI',
@@ -12,7 +12,7 @@ export const TESTIMONIALS = [
   {
     id: 'claire-aurelia',
     quote:
-      'Our previous site looked like every other clean beauty template. Kova gave Aurelia a tactile digital presence that matches the care we put into our formulas, and online sales jumped immediately.',
+      'Our previous site looked like every other clean beauty template. GridRecto gave Aurelia a tactile digital presence that matches the care we put into our formulas, and online sales jumped immediately.',
     author: 'Claire Beaumont',
     role: 'Founder',
     company: 'Aurelia Botanicals',

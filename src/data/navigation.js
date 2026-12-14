@@ -12,4 +12,4 @@ export const SOCIAL_LINKS = [
   { label: 'Behance', href: 'https://behance.net', icon: '/images/social/behance.png' },
 ]
 
-export const STUDIO_EMAIL = 'hello@kovastudio.co'
+export const STUDIO_EMAIL = 'hello@gridrecto.co'
