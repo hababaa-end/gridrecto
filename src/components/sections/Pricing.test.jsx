@@ -26,8 +26,8 @@ describe('Pricing', () => {
     await user.click(maintenanceBtn)
 
     expect(await screen.findByText('Rp 300.000')).toBeInTheDocument()
-    expect(screen.getByText('Rp 500.000')).toBeInTheDocument()
-    expect(screen.getByText('Rp 700.000')).toBeInTheDocument()
+    expect(await screen.findByText('Rp 500.000')).toBeInTheDocument()
+    expect(await screen.findByText('Rp 700.000')).toBeInTheDocument()
     expect(screen.getAllByText('/bln').length).toBeGreaterThanOrEqual(1)
   })
 

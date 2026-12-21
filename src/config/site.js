@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   name: 'GridRecto',
   shortLogo: 'GRID',
-  url: 'https://gridrecto.vercel.app',
+  url: 'https://gridrecto.pages.dev',
   email: 'gridrecto@gmail.com',
   whatsappNumber: '6281511993408',
   whatsappDisplay: '0815-1199-3408',
