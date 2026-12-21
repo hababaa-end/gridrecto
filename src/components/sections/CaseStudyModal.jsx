@@ -1,13 +1,26 @@
-import { ArrowUpRight, ExternalLink } from 'lucide-react'
+import { useState } from 'react'
+import {
+  ArrowUpRight,
+  ExternalLink,
+  Eye,
+  Globe,
+  Loader2,
+  Monitor,
+  Smartphone,
+} from 'lucide-react'
 import { useBooking } from '../../context/useBooking'
 import { useLanguage } from '../../context/useLanguage'
+import { assetUrl } from '../../lib/assetUrl'
 import Button from '../ui/Button'
 import Modal from '../ui/Modal'
-import SmartImage from '../ui/SmartImage'
 
 export default function CaseStudyModal({ study, isOpen, onClose }) {
   const { openBooking } = useBooking()
   const { t } = useLanguage()
+  const [previewMode, setPreviewMode] = useState('screenshot')
+  const [deviceMode, setDeviceMode] = useState('desktop')
+  const [iframeLoaded, setIframeLoaded] = useState(false)
+  const [imgFailed, setImgFailed] = useState(false)
 
   const handleSimilarProject = () => {
     const presetService = study?.servicePreset || ''
@@ -15,26 +28,148 @@ export default function CaseStudyModal({ study, isOpen, onClose }) {
     openBooking({ service: presetService })
   }
 
+  const handleSwitchMode = (nextMode) => {
+    setPreviewMode(nextMode)
+    if (nextMode === 'interactive') {
+      setIframeLoaded(false)
+    }
+  }
+
   return (
     <Modal
       isOpen={isOpen ?? Boolean(study)}
       onClose={onClose}
       titleId="case-study-modal-title"
-      maxWidthClass="max-w-3xl"
+      maxWidthClass="max-w-4xl"
     >
       {study && (
-        <div className="clear-both">
-          <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10">
-            <SmartImage
-              src={study.image}
-              alt={`${study.client} showcase`}
-              fallback={study.fallback}
-              eager
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent"
-            />
+        <div>
+          {/* Interactive Browser Preview Stage */}
+          <div className="border-b border-white/10 bg-[#0D0D11] px-4 pt-4 pb-4 sm:px-6">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5 pr-12">
+              <div className="inline-flex items-center rounded-full border border-white/15 bg-ink p-1">
+                <button
+                  type="button"
+                  aria-pressed={previewMode === 'screenshot'}
+                  onClick={() => handleSwitchMode('screenshot')}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    previewMode === 'screenshot'
+                      ? 'bg-lime text-ink font-semibold'
+                      : 'text-muted hover:text-fg'
+                  }`}
+                >
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t.work.modalModeScreenshot}</span>
+                </button>
+
+                {study.liveUrl && (
+                  <button
+                    type="button"
+                    aria-pressed={previewMode === 'interactive'}
+                    onClick={() => handleSwitchMode('interactive')}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                      previewMode === 'interactive'
+                        ? 'bg-lime text-ink font-semibold'
+                        : 'text-muted hover:text-fg'
+                    }`}
+                  >
+                    <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{t.work.modalModeInteractive}</span>
+                  </button>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {previewMode === 'interactive' && study.liveUrl && (
+                  <div className="inline-flex items-center rounded-full border border-white/15 bg-ink p-1">
+                    <button
+                      type="button"
+                      aria-pressed={deviceMode === 'desktop'}
+                      onClick={() => setDeviceMode('desktop')}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                        deviceMode === 'desktop'
+                          ? 'bg-white/15 text-fg font-semibold'
+                          : 'text-muted hover:text-fg'
+                      }`}
+                    >
+                      <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{t.work.modalViewportDesktop}</span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={deviceMode === 'mobile'}
+                      onClick={() => setDeviceMode('mobile')}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                        deviceMode === 'mobile'
+                          ? 'bg-white/15 text-fg font-semibold'
+                          : 'text-muted hover:text-fg'
+                      }`}
+                    >
+                      <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{t.work.modalViewportMobile}</span>
+                    </button>
+                  </div>
+                )}
+
+                {study.liveUrl && (
+                  <a
+                    href={study.liveUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-lime/45 bg-lime/10 px-3 py-1.5 text-xs font-semibold text-lime transition-colors hover:bg-lime hover:text-ink"
+                  >
+                    <span>{t.work.modalLivePreview}</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </div>
+
+            {previewMode === 'interactive' && study.liveUrl ? (
+              <div className="flex flex-col items-center">
+                <div
+                  className={`relative overflow-hidden border border-white/15 bg-ink transition-all duration-300 ${
+                    deviceMode === 'mobile'
+                      ? 'h-[540px] w-[390px] max-w-full rounded-[28px] border-[5px] border-white/15 shadow-2xl'
+                      : 'h-[440px] w-full rounded-xl sm:h-[500px]'
+                  }`}
+                >
+                  {!iframeLoaded && (
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-ink/95 text-sm text-muted">
+                      <Loader2 className="h-6 w-6 animate-spin text-lime" aria-hidden="true" />
+                      <span>{t.work.modalIframeLoading}</span>
+                    </div>
+                  )}
+                  <iframe
+                    src={study.liveUrl}
+                    title={`${study.client} live interactive preview`}
+                    loading="lazy"
+                    onLoad={() => setIframeLoaded(true)}
+                    className="h-full w-full bg-white"
+                  />
+                </div>
+                <p className="mt-2.5 text-center text-xs text-muted">{t.work.modalIframeHint}</p>
+              </div>
+            ) : (
+              <div>
+                <div
+                  className="h-[340px] w-full overflow-y-auto rounded-xl border border-white/10 bg-ink sm:h-[430px]"
+                  style={{ background: study.fallback }}
+                >
+                  {!imgFailed && study.image && (
+                    <img
+                      src={assetUrl(study.image)}
+                      alt={`${study.client} full preview`}
+                      onError={() => setImgFailed(true)}
+                      className="block h-auto w-full"
+                    />
+                  )}
+                </div>
+                <p className="mt-2.5 text-center text-xs text-muted">
+                  {t.work.modalScreenshotHint}
+                </p>
+              </div>
+            )}
           </div>
 
           <div className="p-6 sm:p-8 md:p-10">

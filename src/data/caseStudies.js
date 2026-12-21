@@ -3,241 +3,275 @@
  * ------------------------------------------------------
  * Untuk menambah atau memperbarui contoh website showcase:
  * 1. Simpan screenshot cover di `public/images/work/<slug>/cover.webp`
+ *    (Rekomendasi untuk efek hover auto-scroll: lebar 1200px, tinggi ~2000px)
  * 2. Tambahkan/edit item pada array `SHOWCASE_ITEMS` di bawah ini:
  *    - id: string unik (slug)
  *    - year: string tahun (contoh: '2026')
- *    - image: path gambar dari folder `public/` (contoh: '/images/work/kopi-senja/cover.webp')
+ *    - displayDomain: domain ringkas untuk address bar browser mockup
+ *    - liveUrl: URL live preview aktif (tombol Live Preview & iframe interaktif otomatis aktif)
+ *    - image: path gambar dari folder `public/`
  *    - fallback: CSS gradient fallback jika gambar gagal dimuat
- *    - bentoClass: kelas grid Tailwind (mengatur proporsi bento grid)
- *    - liveUrl: URL live preview aktif (contoh: 'https://demo-anda.vercel.app').
- *               Jika diisi, tombol "Live Preview" otomatis muncul di kartu & modal.
- *    - isConcept: boolean — true menampilkan badge "Demo Showcase", false menampilkan "Proyek Klien"
- *    - servicePreset: salah satu key layanan ('landing-page' | 'company-profile' | 'online-store' | 'custom-website')
- *    - id / en: teks bilingual (client, category, tagline, challenge, solution, deliverables, metrics)
+ *    - scrollablePreview: true jika screenshot berupa halaman panjang (mengaktifkan hover auto-scroll)
+ *    - isConcept: true = badge "Demo Showcase", false = badge "Proyek Klien"
+ *    - servicePreset: 'landing-page' | 'company-profile' | 'online-store' | 'custom-website'
+ *    - idContent / enContent: teks bilingual (client, category, tagline, highlights, challenge, solution, deliverables, metrics)
  */
+
+const SHOWCASE_FILTERS_BY_LANG = {
+  id: [
+    { id: 'all', label: 'Semua' },
+    { id: 'landing-page', label: 'Landing Page' },
+    { id: 'company-profile', label: 'Company Profile' },
+    { id: 'online-store', label: 'Toko Online' },
+    { id: 'custom-website', label: 'Custom Web' },
+  ],
+  en: [
+    { id: 'all', label: 'All' },
+    { id: 'landing-page', label: 'Landing Page' },
+    { id: 'company-profile', label: 'Company Profile' },
+    { id: 'online-store', label: 'Online Store' },
+    { id: 'custom-website', label: 'Custom Web' },
+  ],
+}
 
 export const SHOWCASE_ITEMS = [
   {
-    id: 'showcase-landing-page',
+    id: 'lintas-khatulistiwa',
     year: '2026',
-    image: '/images/work/veltrix-ai/cover.webp',
+    displayDomain: 'lintas-khatulistiwa.pages.dev',
+    liveUrl: 'https://lintas-khatulistiwa.pages.dev/',
+    image: '/images/work/lintas-khatulistiwa/cover.webp',
     fallback:
-      'radial-gradient(circle at 28% 24%, rgba(99, 102, 241, 0.36), transparent 55%), radial-gradient(circle at 75% 80%, rgba(139, 92, 246, 0.25), transparent 50%), linear-gradient(135deg, #161622 0%, #0A0A0C 100%)',
-    bentoClass: 'lg:col-span-7 lg:row-span-2 min-h-[380px] lg:min-h-[580px]',
-    liveUrl: '',
+      'radial-gradient(circle at 28% 24%, rgba(18, 165, 184, 0.35), transparent 55%), radial-gradient(circle at 75% 80%, rgba(255, 183, 3, 0.22), transparent 50%), linear-gradient(135deg, #0A2538 0%, #0A0A0C 100%)',
+    scrollablePreview: true,
     isConcept: true,
     servicePreset: 'landing-page',
     idContent: {
-      client: 'Konsep Landing Page Produk & Jasa',
-      category: 'Landing Page · Konversi Cepat',
+      client: 'Lintas Khatulistiwa',
+      category: 'Landing Page · Travel & Wisata',
       tagline:
-        'Halaman tunggal fokus promosi dengan alur copywriting tajam, responsif di HP, dan tombol WhatsApp langsung.',
+        'Landing page agen perjalanan dengan kurasi 8 destinasi Indonesia, kalkulator peserta, mode gelap/terang, dan pesan langsung via WhatsApp.',
+      highlights: ['Filter & Sort Destinasi', 'Kalkulator Harga', 'Order WhatsApp'],
       challenge:
-        'Banyak bisnis memasang iklan atau promosi di media sosial tetapi tidak punya halaman khusus yang langsung menjelaskan keunggulan produk dan memudahkan calon pembeli menghubungi admin.',
+        'Bisnis travel sering kehilangan calon wisatawan karena informasi paket tersebar di chat atau brosur statis, sehingga calon pelanggan kesulitan membandingkan destinasi dan estimasi biaya.',
       solution:
-        'Kami menyusun struktur halaman satu layar per pesan: hero yang langsung jelas, keunggulan inti, daftar paket transparan, FAQ singkat, hingga tombol CTA WhatsApp yang selalu mudah dijangkau.',
+        'Kami membangun landing page satu halaman yang sangat ringan dengan pencarian & filter destinasi, modal detail paket lengkap dengan stepper jumlah peserta dan hitung total otomatis, lalu langsung terhubung ke WhatsApp.',
       deliverables: [
-        'Desain Custom 1 Halaman',
-        'Optimasi Mobile & Kecepatan Muat',
-        'Integrasi Tombol WhatsApp & Form',
-        'Struktur SEO Dasar',
-        'Setup Domain & Hosting Tahun ke-1',
+        'Landing Page Konversi Cepat',
+        'Pencarian, Filter & Urutkan Destinasi',
+        'Modal Detail + Kalkulator Jumlah Peserta',
+        'Integrasi Pemesanan WhatsApp Otomatis',
+        'Mode Gelap & Terang + Responsif Penuh',
       ],
       metrics: [
-        { value: '3–5 Hari', label: 'Estimasi pengerjaan' },
-        { value: '2x', label: 'Kuota revisi' },
-        { value: '100%', label: 'Mobile-friendly' },
+        { value: '8', label: 'Destinasi terkurasi' },
+        { value: '0-Delay', label: 'Akses super ringan' },
+        { value: '1 Klik', label: 'Pesan via WhatsApp' },
       ],
     },
     enContent: {
-      client: 'Product & Service Landing Page Concept',
-      category: 'Landing Page · High Conversion',
+      client: 'Lintas Khatulistiwa',
+      category: 'Landing Page · Travel Agency',
       tagline:
-        'A focused single-page campaign layout with sharp messaging, mobile-first clarity, and instant WhatsApp conversion.',
+        'Conversion-focused travel landing page featuring 8 curated Indonesian destinations, live participant price calculator, dark/light mode, and WhatsApp booking.',
+      highlights: ['Search & Filters', 'Price Calculator', 'WhatsApp Booking'],
       challenge:
-        'Many businesses run ads or social promotions without a dedicated page that clearly explains their offer and guides visitors straight to inquiry.',
+        'Travel operators often lose leads when trip packages live inside scattered chat threads or static brochures, making it hard for travelers to compare options and estimate total costs.',
       solution:
-        'We structure each section around one clear message: strong value proposition, key benefits, transparent pricing, concise FAQ, and frictionless WhatsApp & form CTAs.',
+        'We engineered a lightweight single-page showcase with instant destination search, category filters, interactive trip modal with participant stepper and live price calculation, plus formatted WhatsApp booking.',
       deliverables: [
-        'Custom Single-Page Design',
-        'Mobile & Speed Optimization',
-        'WhatsApp & Lead Form Integration',
-        'Foundational SEO Structure',
-        'Year-1 Domain & Hosting Setup',
+        'Conversion-Focused Landing Page',
+        'Destination Search, Filter & Sorting',
+        'Detail Modal + Live Total Calculator',
+        'Pre-Filled WhatsApp Booking Flow',
+        'Dark/Light Theme & Full Responsiveness',
       ],
       metrics: [
-        { value: '3–5 Days', label: 'Typical turnaround' },
-        { value: '2x', label: 'Revision rounds' },
-        { value: '100%', label: 'Mobile-friendly' },
+        { value: '8', label: 'Curated destinations' },
+        { value: 'Zero-Lag', label: 'Ultra-fast load' },
+        { value: '1 Click', label: 'WhatsApp booking' },
       ],
     },
   },
   {
-    id: 'showcase-company-profile',
+    id: 'rumah-santai-mama',
     year: '2026',
-    image: '/images/work/nordic-roast/cover.webp',
+    displayDomain: 'rumah-santai-mama.pages.dev',
+    liveUrl: 'https://rumah-santai-mama.pages.dev/',
+    image: '/images/work/rumah-santai-mama/cover.webp',
     fallback:
-      'radial-gradient(circle at 25% 30%, rgba(161, 118, 82, 0.3), transparent 55%), radial-gradient(circle at 78% 70%, rgba(120, 82, 51, 0.2), transparent 50%), linear-gradient(135deg, #171412 0%, #0A0A0C 100%)',
-    bentoClass: 'lg:col-span-5 min-h-[300px] lg:min-h-[278px]',
-    liveUrl: '',
-    isConcept: true,
-    servicePreset: 'company-profile',
-    idContent: {
-      client: 'Konsep Company Profile Bisnis',
-      category: 'Company Profile · Multi-Halaman',
-      tagline:
-        'Website profil perusahaan & UMKM dengan struktur rapi untuk membangun kredibilitas di mata klien dan partner.',
-      challenge:
-        'Calon klien B2B maupun pelanggan baru sering mengecek website resmi sebelum memutuskan kerja sama. Profil bisnis yang hanya mengandalkan PDF atau media sosial kurang meyakinkan.',
-      solution:
-        'Kami merancang website multi-halaman (Beranda, Tentang, Layanan, Galeri/Portofolio, Kontak) dengan hierarki tipografi modern, peta lokasi, dan jalur konsultasi cepat.',
-      deliverables: [
-        'Website Multi-Halaman Rapi',
-        'Halaman Layanan & Portofolio',
-        'Integrasi Kontak, Peta & WhatsApp',
-        'Optimasi SEO Dasar',
-        'Setup Domain & Hosting Tahun ke-1',
-      ],
-      metrics: [
-        { value: '1–2 Mgg', label: 'Estimasi pengerjaan' },
-        { value: '3x', label: 'Kuota revisi' },
-        { value: 'Multi-Page', label: 'Struktur lengkap' },
-      ],
-    },
-    enContent: {
-      client: 'Business Company Profile Concept',
-      category: 'Company Profile · Multi-Page',
-      tagline:
-        'A structured multi-page presence designed to build instant credibility with clients, partners, and customers.',
-      challenge:
-        'Prospective clients often look up a company website before reaching out. Relying solely on social feeds or static decks makes established businesses look smaller than they are.',
-      solution:
-        'We craft a clean multi-page experience (Home, About, Services, Portfolio, Contact) with modern typography, integrated contact paths, and fast loading across devices.',
-      deliverables: [
-        'Clean Multi-Page Architecture',
-        'Services & Portfolio Showcase',
-        'Contact, Map & WhatsApp Integration',
-        'Foundational SEO Setup',
-        'Year-1 Domain & Hosting Setup',
-      ],
-      metrics: [
-        { value: '1–2 Wks', label: 'Typical turnaround' },
-        { value: '3x', label: 'Revision rounds' },
-        { value: 'Multi-Page', label: 'Complete structure' },
-      ],
-    },
-  },
-  {
-    id: 'showcase-online-store',
-    year: '2026',
-    image: '/images/work/aurelia-botanicals/cover.webp',
-    fallback:
-      'radial-gradient(circle at 30% 20%, rgba(217, 119, 6, 0.32), transparent 55%), radial-gradient(circle at 80% 75%, rgba(180, 83, 9, 0.2), transparent 50%), linear-gradient(135deg, #1A1410 0%, #0A0A0C 100%)',
-    bentoClass: 'lg:col-span-5 min-h-[300px] lg:min-h-[278px]',
-    liveUrl: '',
+      'radial-gradient(circle at 30% 20%, rgba(139, 30, 30, 0.34), transparent 55%), radial-gradient(circle at 80% 75%, rgba(201, 154, 73, 0.24), transparent 50%), linear-gradient(135deg, #211514 0%, #0A0A0C 100%)',
+    scrollablePreview: true,
     isConcept: true,
     servicePreset: 'online-store',
     idContent: {
-      client: 'Konsep Toko Online & Katalog',
-      category: 'Toko Online · E-Commerce',
+      client: 'Rumah Santai Mama',
+      category: 'Toko Online · Bistro & Kuliner',
       tagline:
-        'Etalase produk modern dengan detail jelas dan alur pemesanan fleksibel agar pembeli nyaman bertransaksi.',
+        'Website bistro Nusantara dengan katalog menu interaktif, keranjang belanja, validasi kode promo, reservasi meja, dan checkout WhatsApp.',
+      highlights: ['Katalog & Keranjang', 'Kode Promo Live', 'Reservasi Meja'],
       challenge:
-        'Penjualan lewat chat manual sering membuat admin kewalahan menjawab pertanyaan berulang soal harga, varian, dan foto produk.',
+        'Usaha kuliner dan restoran keluarga ingin tampil berkelas secara online sekaligus memudahkan pelanggan melihat menu, menghitung total pesanan, dan booking meja tanpa perlu login rumit.',
       solution:
-        'Kami membangun katalog produk yang rapi dan mudah difilter, lengkap dengan halaman detail produk serta alur pemesanan yang dapat disesuaikan dengan operasional toko Anda.',
+        'Kami merancang website editorial bernuansa hangat dengan halaman Order (filter kategori, keranjang slide-over, kode promo SANTAI10/MAMA15), halaman Reservasi Meja cerdas, serta ringkasan checkout otomatis ke WhatsApp.',
       deliverables: [
-        'Katalog Produk & Kategori Responsif',
-        'Halaman Detail Produk & Varian',
-        'Alur Pemesanan / Checkout Fleksibel',
-        'Panduan Pengelolaan Produk',
-        'Setup Domain & Hosting Tahun ke-1',
+        'Halaman Utama Editorial & Galeri Suasana',
+        'Katalog Menu Interaktif + Pencarian',
+        'Keranjang Belanja & Validasi Kode Promo',
+        'Form Reservasi Meja (Slot Jam & Tamu)',
+        'Checkout Terstruktur ke WhatsApp',
       ],
       metrics: [
-        { value: '2–4 Mgg', label: 'Estimasi pengerjaan' },
-        { value: '5x', label: 'Kuota revisi' },
-        { value: 'Fleksibel', label: 'Alur transaksi' },
+        { value: '14+', label: 'Menu interaktif' },
+        { value: '3 Alur', label: 'Dine-in, Takeaway, Delivery' },
+        { value: 'Promo', label: 'Validasi diskon live' },
       ],
     },
     enContent: {
-      client: 'Online Store & Catalog Concept',
-      category: 'Online Store · E-Commerce',
+      client: 'Rumah Santai Mama',
+      category: 'Online Store · Nusantara Bistro',
       tagline:
-        'A clean digital storefront with clear product details and flexible ordering tailored to how your store operates.',
+        'Editorial bistro storefront featuring interactive menu catalog, persistent cart drawer, live promo codes, smart table reservation, and WhatsApp checkout.',
+      highlights: ['Menu & Cart Drawer', 'Live Promo Codes', 'Table Reservation'],
       challenge:
-        'Managing product inquiries solely through chat creates repetitive back-and-forth on pricing, sizing, and stock availability.',
+        'Family restaurants need an elevated online presence that lets guests browse dishes, calculate order totals with discounts, and reserve tables smoothly without creating an account.',
       solution:
-        'We build a responsive product catalog with dedicated product pages and a smooth ordering or checkout workflow matched to your sales process.',
+        'We built a warm editorial website pairing an interactive ordering flow (category tabs, persistent cart drawer, live promo validation) with a smart table reservation form and structured WhatsApp checkout.',
       deliverables: [
-        'Responsive Product Catalog & Categories',
-        'Detailed Product Pages',
-        'Flexible Ordering / Checkout Flow',
-        'Store Management Guide',
-        'Year-1 Domain & Hosting Setup',
+        'Editorial Landing & Ambience Gallery',
+        'Interactive Menu Catalog & Search',
+        'Persistent Cart Drawer & Promo Engine',
+        'Smart Table Reservation Flow',
+        'Structured WhatsApp Order Summary',
       ],
       metrics: [
-        { value: '2–4 Wks', label: 'Typical turnaround' },
-        { value: '5x', label: 'Revision rounds' },
-        { value: 'Flexible', label: 'Checkout flow' },
+        { value: '14+', label: 'Interactive menu items' },
+        { value: '3 Modes', label: 'Dine-in, Takeaway, Delivery' },
+        { value: 'Live', label: 'Promo code engine' },
       ],
     },
   },
   {
-    id: 'showcase-custom-web',
+    id: 'sdit-ululalbab',
     year: '2026',
-    image: '/images/work/pulsepay/cover.webp',
+    displayDomain: 'hababaa-end.github.io/web-sdit-ululalbab',
+    liveUrl: 'https://hababaa-end.github.io/web-sdit-ululalbab/',
+    image: '/images/work/sdit-ululalbab/cover.webp',
     fallback:
-      'radial-gradient(circle at 70% 25%, rgba(212, 255, 63, 0.24), transparent 50%), radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.2), transparent 50%), linear-gradient(135deg, #111914 0%, #0A0A0C 100%)',
-    bentoClass: 'lg:col-span-12 min-h-[320px] lg:min-h-[360px]',
-    liveUrl: '',
+      'radial-gradient(circle at 25% 30%, rgba(234, 88, 12, 0.32), transparent 55%), radial-gradient(circle at 78% 70%, rgba(254, 240, 138, 0.18), transparent 50%), linear-gradient(135deg, #1F1510 0%, #0A0A0C 100%)',
+    scrollablePreview: true,
     isConcept: true,
-    servicePreset: 'custom-website',
+    servicePreset: 'company-profile',
     idContent: {
-      client: 'Konsep Custom Website & Fitur Khusus',
-      category: 'Custom Website · Sesuai Alur Bisnis',
+      client: 'SDIT Ulul Albab',
+      category: 'Company Profile · Institusi Pendidikan',
       tagline:
-        'Website khusus untuk kebutuhan spesifik seperti booking sederhana, web event, portal komunitas, atau kalkulator layanan.',
+        'Website company profile 3 halaman (Beranda, Profil & Struktur, Info PPDB) dengan tampilan hangat, ringan di HP, dan alur kontak admin via WhatsApp.',
+      highlights: ['3 Halaman Lengkap', 'Bagan Struktur', 'Info PPDB & WA'],
       challenge:
-        'Terkadang template standar tidak mampu mengakomodasi alur bisnis yang unik, seperti formulir pemesanan bertahap, jadwal reservasi, atau halaman interaktif khusus.',
+        'Calon orang tua murid mayoritas membuka informasi sekolah lewat HP dari link WhatsApp. Sekolah membutuhkan profil resmi yang hangat, mudah dibaca, dan praktis diperbarui tanpa sistem rumit.',
       solution:
-        'Kami memetakan kebutuhan fitur dari awal, merancang UI yang intuitif, lalu membangunnya dengan kode modern yang ringan, cepat, dan mudah dikembangkan di kemudian hari.',
+        'Kami menyusun website hybrid 3 halaman (Beranda, Profil & Struktur Organisasi, serta PPDB) dengan data terpusat yang mudah diedit, animasi halus 60fps, dan tombol konsultasi admin langsung ke WhatsApp.',
       deliverables: [
-        'Diskusi & Perancangan Alur Fitur',
-        'Desain UI Khusus Sesuai Brand',
-        'Pengembangan Clean Code Modern',
-        'Pengujian Lintas Perangkat',
-        'Pendampingan Launch & Dokumentasi',
+        'Website Multi-Halaman (Beranda, Profil, PPDB)',
+        'Bagan Pimpinan & Grid Dewan Guru Responsif',
+        'Showcase Program Unggulan & Galeri Kegiatan',
+        'Alur Informasi & Jadwal PPDB + WhatsApp',
+        'Data Terpusat Mudah Diperbarui',
       ],
       metrics: [
-        { value: '2–4 Mgg', label: 'Estimasi pengerjaan' },
-        { value: '5x', label: 'Kuota revisi' },
-        { value: 'Custom', label: 'Sesuai kebutuhan' },
+        { value: '3 Hal.', label: 'Beranda, Profil & PPDB' },
+        { value: '60fps', label: 'Animasi ringan di HP' },
+        { value: '1 File', label: 'Pusat edit data sekolah' },
       ],
     },
     enContent: {
-      client: 'Custom Website & Interactive Concept',
-      category: 'Custom Website · Tailored Workflow',
+      client: 'SDIT Ulul Albab',
+      category: 'Company Profile · Education',
       tagline:
-        'Purpose-built websites for specific workflows such as simple booking flows, event portals, community hubs, or interactive tools.',
+        'Warm 3-page institutional profile (Home, School Profile & Organization, Admissions) crafted for mobile-first parents with instant WhatsApp inquiry.',
+      highlights: ['3 Complete Pages', 'Org Chart & Staff', 'Admissions + WA'],
       challenge:
-        'Off-the-shelf templates often fall short when a business needs a tailored booking sequence, custom interactive tool, or specialized event hub.',
+        'Prospective parents mostly open school links on mobile via WhatsApp. The school needed a trustworthy, warm web presence that showcases programs clearly and stays easy to maintain.',
       solution:
-        'We map out the user flow upfront, design a bespoke interface, and engineer clean modern code that stays fast and easy to extend as you grow.',
+        'We designed a crisp 3-page site (Home, Profile & Leadership Structure, and Admissions) backed by a single easy-to-edit data file, lightweight 60fps animations, and direct WhatsApp admin buttons.',
       deliverables: [
-        'Feature & Workflow Planning',
-        'Bespoke UI Design',
-        'Clean Modern Front-End Build',
-        'Cross-Device Testing',
-        'Launch Handover & Guidance',
+        'Multi-Page Site (Home, Profile, Admissions)',
+        'Responsive Leadership Chart & Staff Grid',
+        'Programs & Campus Gallery Showcase',
+        'Admissions Timeline & WhatsApp CTA',
+        'Centralized Easy-to-Update Data',
       ],
       metrics: [
-        { value: '2–4 Wks', label: 'Typical turnaround' },
-        { value: '5x', label: 'Revision rounds' },
-        { value: 'Tailored', label: 'Built to spec' },
+        { value: '3 Pages', label: 'Home, Profile & Admissions' },
+        { value: '60fps', label: 'Mobile-friendly motion' },
+        { value: '1 File', label: 'Centralized content config' },
+      ],
+    },
+  },
+  {
+    id: 'stockify',
+    year: '2026',
+    displayDomain: 'stockify-self.vercel.app',
+    liveUrl: 'https://stockify-self.vercel.app/',
+    image: '/images/work/stockify/cover.webp',
+    fallback:
+      'radial-gradient(circle at 70% 25%, rgba(234, 138, 88, 0.28), transparent 50%), radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.2), transparent 50%), linear-gradient(135deg, #141418 0%, #0A0A0C 100%)',
+    scrollablePreview: false,
+    isConcept: true,
+    servicePreset: 'custom-website',
+    idContent: {
+      client: 'Stockify — Warehouse OS',
+      category: 'Custom Website · Web App Inventaris',
+      tagline:
+        'Aplikasi web manajemen stok gudang full-stack dengan dashboard real-time, pencatatan barang masuk/keluar, hak akses admin & staff, dan ekspor laporan.',
+      highlights: ['Full-Stack Web App', 'Role Admin & Staff', 'Ekspor Excel/CSV'],
+      challenge:
+        'Tim gudang dan bisnis kecil sering mengalami selisih stok saat masih mencatat manual di spreadsheet terpisah tanpa kontrol peran dan riwayat pergerakan barang yang jelas.',
+      solution:
+        'Kami membangun aplikasi web kustom React + Express + PostgreSQL lengkap dengan login demo 1-klik, grafik aktivitas 7 hari, peringatan stok menipis, audit barang masuk/keluar, serta ekspor laporan ke Excel & CSV.',
+      deliverables: [
+        'Dashboard KPI & Grafik Aktivitas 7 Hari',
+        'Manajemen Produk, Kategori & Stok Masuk/Keluar',
+        'Sistem Autentikasi & Peran (Admin / Staff)',
+        'Riwayat Audit & Laporan Valuasi Persediaan',
+        'Ekspor Data ke Excel & CSV + Akun Demo',
+      ],
+      metrics: [
+        { value: 'Full-Stack', label: 'React + Express + SQL' },
+        { value: 'RBAC', label: 'Kontrol Admin & Staff' },
+        { value: '1-Klik', label: 'Akun demo langsung coba' },
+      ],
+    },
+    enContent: {
+      client: 'Stockify — Warehouse OS',
+      category: 'Custom Website · Inventory Web App',
+      tagline:
+        'Full-stack inventory management web app with live dashboard, stock in/out audit trails, role-based access control, and Excel/CSV report exports.',
+      highlights: ['Full-Stack Web App', 'Admin & Staff Roles', 'Excel/CSV Export'],
+      challenge:
+        'Small warehouses and growing teams struggle with stock discrepancies when tracking inventory across disconnected spreadsheets without role permissions or movement audit logs.',
+      solution:
+        'We engineered a custom React + Express + PostgreSQL web app with 1-click demo login, 7-day movement charts, low-stock alerts, atomic stock in/out logging, and dependency-free Excel & CSV reporting.',
+      deliverables: [
+        'Live KPI Dashboard & 7-Day Activity Chart',
+        'Product, Category & Stock In/Out Management',
+        'JWT Auth & Role Permissions (Admin / Staff)',
+        'Movement Audit Trail & Valuation Reports',
+        'Excel/CSV Export + Instant Demo Accounts',
+      ],
+      metrics: [
+        { value: 'Full-Stack', label: 'React + Express + SQL' },
+        { value: 'RBAC', label: 'Admin & Staff roles' },
+        { value: '1-Click', label: 'Built-in demo login' },
       ],
     },
   },
 ]
+
+export function getShowcaseFilters(lang = 'id') {
+  return SHOWCASE_FILTERS_BY_LANG[lang] || SHOWCASE_FILTERS_BY_LANG.id
+}
 
 export function getCaseStudies(lang = 'id') {
   return SHOWCASE_ITEMS.map((item) => {
@@ -245,10 +279,11 @@ export function getCaseStudies(lang = 'id') {
     return {
       id: item.id,
       year: item.year,
+      displayDomain: item.displayDomain,
+      liveUrl: item.liveUrl,
       image: item.image,
       fallback: item.fallback,
-      bentoClass: item.bentoClass,
-      liveUrl: item.liveUrl,
+      scrollablePreview: item.scrollablePreview,
       isConcept: item.isConcept,
       servicePreset: item.servicePreset,
       ...localized,
