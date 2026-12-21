@@ -5,20 +5,15 @@ import {
   useReducedMotion,
   useSpring,
 } from 'framer-motion'
-import { ArrowDownRight, Calendar } from 'lucide-react'
-import { useBooking } from '../../context/useBooking'
-import { STUDIO_METRICS } from '../../data/metrics'
+import { ArrowDownRight, MessageCircle } from 'lucide-react'
+import { buildWhatsAppUrl, getDefaultWhatsAppMessage } from '../../config/site'
+import { useLanguage } from '../../context/useLanguage'
+import { getMetrics } from '../../data/metrics'
 import { useFinePointer } from '../../hooks/useFinePointer'
 import { EASE_EDITORIAL } from '../../lib/motion'
 import Button from '../ui/Button'
 import Container from '../ui/Container'
 import SectionBackdrop from '../ui/SectionBackdrop'
-
-const HEADLINE_LINES = [
-  { text: 'Digital products,' },
-  { text: 'brands & motion' },
-  { text: 'built to be', accentText: 'remembered.' },
-]
 
 const SPOTLIGHT_SPRING = {
   stiffness: 220,
@@ -27,10 +22,13 @@ const SPOTLIGHT_SPRING = {
 }
 
 export default function Hero() {
-  const { openBooking } = useBooking()
+  const { lang, t } = useLanguage()
   const prefersReducedMotion = useReducedMotion()
   const isFinePointer = useFinePointer()
   const spotlightEnabled = isFinePointer && !prefersReducedMotion
+
+  const metrics = getMetrics(lang)
+  const waHref = buildWhatsAppUrl(getDefaultWhatsAppMessage(lang))
 
   const mouseX = useMotionValue(-999)
   const mouseY = useMotionValue(-999)
@@ -114,12 +112,12 @@ export default function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75 motion-reduce:animate-none" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
           </span>
-          <span>Available for Q1 2027 Projects</span>
+          <span>{t.hero.badge}</span>
         </motion.div>
 
-        <h1 className="mt-8 font-display text-[2.25rem] font-bold tracking-tight text-fg sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[1.02] sm:leading-[0.98]">
-          {HEADLINE_LINES.map((line, index) => (
-            <span key={line.text} className="block overflow-hidden pb-1.5 -mb-1.5">
+        <h1 className="mt-8 font-display text-[2.25rem] font-bold tracking-tight text-fg sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[1.04] sm:leading-[0.98]">
+          {t.hero.headlineLines.map((line, index) => (
+            <span key={index} className="block overflow-hidden pb-1.5 -mb-1.5">
               <motion.span
                 className="block will-change-transform"
                 initial={prefersReducedMotion ? false : { y: '115%', opacity: 0.001 }}
@@ -148,17 +146,22 @@ export default function Hero() {
           className="mt-8 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end"
         >
           <p className="max-w-xl text-base leading-relaxed text-muted sm:text-lg md:text-xl">
-            We are an independent studio helping founders and growing teams design, build, and
-            animate work that earns attention and keeps it.
+            {t.hero.description}
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5">
-            <Button variant="primary" size="lg" onClick={() => openBooking()}>
-              <Calendar className="h-4 w-4" aria-hidden="true" />
-              Book a Discovery Call
+            <Button
+              variant="primary"
+              size="lg"
+              href={waHref}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              {t.hero.primaryCta}
             </Button>
             <Button variant="outline" size="lg" href="#work">
-              View Selected Work
+              {t.hero.secondaryCta}
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
@@ -174,12 +177,12 @@ export default function Hero() {
           }}
           className="mt-16 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 md:mt-24 lg:grid-cols-4 lg:gap-8"
         >
-          {STUDIO_METRICS.map((metric) => (
+          {metrics.map((metric) => (
             <div key={metric.label} className="space-y-1">
               <dt className="text-xs font-medium tracking-wide text-muted sm:text-sm">
                 {metric.label}
               </dt>
-              <dd className="font-display text-3xl font-bold tracking-tight text-fg sm:text-4xl">
+              <dd className="font-display text-2xl font-bold tracking-tight text-fg sm:text-3xl lg:text-4xl">
                 {metric.value}
               </dd>
             </div>

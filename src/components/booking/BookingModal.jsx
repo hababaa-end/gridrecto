@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useBooking } from '../../context/useBooking'
+import { useLanguage } from '../../context/useLanguage'
 import { submitBooking } from '../../lib/submitBooking'
 import Modal from '../ui/Modal'
 import BookingForm from './BookingForm'
@@ -7,6 +8,7 @@ import BookingSuccess from './BookingSuccess'
 
 export default function BookingModal() {
   const { isOpen, preset, closeBooking } = useBooking()
+  const { t } = useLanguage()
   const [submittedName, setSubmittedName] = useState('')
 
   const handleClose = () => {
@@ -28,18 +30,15 @@ export default function BookingModal() {
           <>
             <div className="mb-7 pr-10">
               <p className="text-xs font-medium tracking-[0.18em] uppercase text-lime">
-                Q1 2027 Booking
+                {t.booking.eyebrow}
               </p>
               <h3
                 id="booking-modal-title"
                 className="mt-2 font-display text-2xl font-bold tracking-tight text-fg sm:text-3xl"
               >
-                Book a Discovery Call
+                {t.booking.title}
               </h3>
-              <p className="mt-2 text-sm text-muted sm:text-base">
-                Share a few details about your scope and timeline so we can prepare for our first
-                conversation.
-              </p>
+              <p className="mt-2 text-sm text-muted sm:text-base">{t.booking.subtitle}</p>
             </div>
 
             <BookingForm

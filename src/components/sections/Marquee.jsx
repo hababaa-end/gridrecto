@@ -7,17 +7,18 @@ import {
   useSpring,
 } from 'framer-motion'
 import { Asterisk } from 'lucide-react'
-import { CAPABILITIES } from '../../data/capabilities'
+import { useLanguage } from '../../context/useLanguage'
+import { getCapabilities } from '../../data/capabilities'
 
 const BASE_SPEED_PX_PER_SEC = 70
 
-function CapabilityRow({ hidden = false }) {
+function CapabilityRow({ items, hidden = false }) {
   return (
     <div
       aria-hidden={hidden || undefined}
       className="flex shrink-0 items-center gap-8 pr-8"
     >
-      {CAPABILITIES.map((item) => (
+      {items.map((item) => (
         <span key={item} className="inline-flex items-center gap-8 whitespace-nowrap">
           <span className="font-display text-xl font-semibold tracking-tight text-fg sm:text-2xl">
             {item}
@@ -30,6 +31,8 @@ function CapabilityRow({ hidden = false }) {
 }
 
 export default function Marquee() {
+  const { lang, t } = useLanguage()
+  const capabilities = getCapabilities(lang)
   const prefersReducedMotion = useReducedMotion()
   const trackRef = useRef(null)
   const x = useMotionValue(0)
@@ -58,11 +61,11 @@ export default function Marquee() {
   if (prefersReducedMotion) {
     return (
       <section
-        aria-label="Studio capabilities"
+        aria-label={t.marquee.ariaLabel}
         className="border-y border-white/10 bg-surface/60 py-6"
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-3 px-5 md:px-8">
-          {CAPABILITIES.map((item) => (
+          {capabilities.map((item) => (
             <span
               key={item}
               className="inline-flex items-center gap-3 font-display text-lg font-semibold text-fg"
@@ -78,7 +81,7 @@ export default function Marquee() {
 
   return (
     <section
-      aria-label="Studio capabilities"
+      aria-label={t.marquee.ariaLabel}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       className="relative overflow-hidden border-y border-white/10 bg-surface/55 py-5"
@@ -93,8 +96,8 @@ export default function Marquee() {
       />
 
       <motion.div ref={trackRef} style={{ x }} className="flex w-max will-change-transform">
-        <CapabilityRow />
-        <CapabilityRow hidden />
+        <CapabilityRow items={capabilities} />
+        <CapabilityRow items={capabilities} hidden />
       </motion.div>
     </section>
   )

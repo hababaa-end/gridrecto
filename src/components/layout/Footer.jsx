@@ -1,11 +1,17 @@
-import { ArrowUpRight } from 'lucide-react'
-import { NAV_LINKS, SOCIAL_LINKS, STUDIO_EMAIL } from '../../data/navigation'
+import { Mail, MessageCircle } from 'lucide-react'
+import { buildWhatsAppUrl, getDefaultWhatsAppMessage, SITE_CONFIG } from '../../config/site'
+import { useLanguage } from '../../context/useLanguage'
+import { getNavLinks, SOCIAL_ITEMS } from '../../data/navigation'
 import { assetUrl } from '../../lib/assetUrl'
 import Container from '../ui/Container'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
 export default function Footer() {
+  const { lang, t } = useLanguage()
+  const navLinks = getNavLinks(lang)
+  const waHref = buildWhatsAppUrl(getDefaultWhatsAppMessage(lang))
+
   return (
     <footer className="border-t border-white/10 bg-ink py-14 md:py-16">
       <Container>
@@ -18,24 +24,39 @@ export default function Footer() {
               GridRecto<span className="text-lime">.</span>
             </a>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-              Independent digital product, brand, and motion studio partnering with ambitious
-              founders worldwide.
+              {t.footer.description}
             </p>
-            <a
-              href={`mailto:${STUDIO_EMAIL}`}
-              className="mt-4 inline-block text-sm font-medium text-fg underline decoration-white/25 underline-offset-4 transition-colors hover:text-lime hover:decoration-lime"
-            >
-              {STUDIO_EMAIL}
-            </a>
+
+            <div className="mt-5 flex flex-col items-start gap-2.5">
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center gap-2 text-sm font-medium text-fg transition-colors hover:text-lime"
+              >
+                <MessageCircle className="h-4 w-4 text-lime" aria-hidden="true" />
+                <span>
+                  {t.footer.whatsappLabel}: {SITE_CONFIG.whatsappDisplay}
+                </span>
+              </a>
+
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="inline-flex items-center gap-2 text-sm font-medium text-fg underline decoration-white/25 underline-offset-4 transition-colors hover:text-lime hover:decoration-lime"
+              >
+                <Mail className="h-4 w-4 text-muted" aria-hidden="true" />
+                <span>{SITE_CONFIG.email}</span>
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 md:col-span-7 md:justify-items-end">
             <div>
               <p className="text-xs font-medium tracking-[0.16em] uppercase text-muted">
-                Navigation
+                {t.footer.navigationHeading}
               </p>
               <ul className="mt-4 space-y-2.5">
-                {NAV_LINKS.map((link) => (
+                {navLinks.map((link) => (
                   <li key={link.id}>
                     <a
                       href={link.href}
@@ -50,36 +71,30 @@ export default function Footer() {
 
             <div>
               <p className="text-xs font-medium tracking-[0.16em] uppercase text-muted">
-                Social
+                {t.footer.socialHeading}
               </p>
               <ul className="mt-4 space-y-2.5">
-                {SOCIAL_LINKS.map((social) => (
+                {SOCIAL_ITEMS.map((social) => (
                   <li key={social.label}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="group inline-flex items-center gap-2.5 text-sm text-fg/85 transition-colors hover:text-lime"
+                    <span
+                      title={t.footer.socialSoonNote}
+                      className="inline-flex cursor-default select-none items-center gap-2.5 text-sm text-muted/75"
                     >
                       {social.icon && (
                         <span
                           aria-hidden="true"
-                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-surface transition-colors duration-200 group-hover:border-lime/60 group-hover:bg-lime/15"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-surface/60"
                         >
                           <img
                             src={assetUrl(social.icon)}
                             alt=""
                             loading="lazy"
-                            className="h-3.5 w-3.5 object-contain brightness-0 invert opacity-80 transition-opacity duration-200 group-hover:opacity-100"
+                            className="h-3.5 w-3.5 object-contain brightness-0 invert opacity-45"
                           />
                         </span>
                       )}
                       <span>{social.label}</span>
-                      <ArrowUpRight
-                        className="h-3.5 w-3.5 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime"
-                        aria-hidden="true"
-                      />
-                    </a>
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -88,8 +103,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {CURRENT_YEAR} GridRecto. All rights reserved.</p>
-          <p>Concept studio portfolio showcase.</p>
+          <p>
+            © {CURRENT_YEAR} GridRecto. {t.footer.rights}
+          </p>
+          <p>{t.footer.tagline}</p>
         </div>
       </Container>
     </footer>

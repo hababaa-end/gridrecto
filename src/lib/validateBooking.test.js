@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { validateBooking } from './validateBooking'
 
 const VALID_PAYLOAD = {
-  name: 'Alex Morgan',
-  email: 'alex@acme.io',
-  company: 'Acme Inc.',
-  service: 'Digital Product Design',
-  budget: '$5k - $10k',
-  message: 'We need a redesign of our onboarding dashboard before Q1.',
+  name: 'Budi Santoso',
+  email: 'budi@bisnisanda.com',
+  whatsapp: '081234567890',
+  company: 'Kopi Nusantara',
+  service: 'company-profile',
+  budget: 'tier-compro',
+  message: 'Kami butuh website company profile untuk usaha katering dan galeri menu.',
 }
 
 describe('validateBooking', () => {
@@ -15,6 +16,7 @@ describe('validateBooking', () => {
     const errors = validateBooking({
       name: '',
       email: '',
+      whatsapp: '',
       company: '',
       service: '',
       budget: '',
@@ -33,6 +35,20 @@ describe('validateBooking', () => {
     expect(errors.email).toBeTruthy()
   })
 
+  it('validates optional whatsapp number when provided', () => {
+    const invalid = validateBooking({
+      ...VALID_PAYLOAD,
+      whatsapp: '1234',
+    })
+    expect(invalid.whatsapp).toBeTruthy()
+
+    const empty = validateBooking({
+      ...VALID_PAYLOAD,
+      whatsapp: '',
+    })
+    expect(empty.whatsapp).toBeUndefined()
+  })
+
   it('requires project details between 20 and 1000 characters', () => {
     const tooShort = validateBooking({
       ...VALID_PAYLOAD,
@@ -49,5 +65,6 @@ describe('validateBooking', () => {
 
   it('returns an empty object when all fields are valid', () => {
     expect(validateBooking(VALID_PAYLOAD)).toEqual({})
+    expect(validateBooking(VALID_PAYLOAD, 'en')).toEqual({})
   })
 })

@@ -6,7 +6,8 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion'
-import { PROCESS_STEPS } from '../../data/process'
+import { useLanguage } from '../../context/useLanguage'
+import { getProcessSteps } from '../../data/process'
 import { EASE_EDITORIAL, VIEWPORT_ONCE } from '../../lib/motion'
 import Container from '../ui/Container'
 import SectionHeading from '../ui/SectionHeading'
@@ -104,6 +105,8 @@ function ProcessStep({ step, index, total, progress, prefersReducedMotion }) {
 }
 
 export default function Process() {
+  const { lang, t } = useLanguage()
+  const steps = getProcessSteps(lang)
   const timelineRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({
@@ -139,9 +142,9 @@ export default function Process() {
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
             <SectionHeading
-              eyebrow="How We Work"
-              title="Structured sprints with zero black boxes."
-              description="Every engagement runs on clear weekly milestones, transparent async updates, and direct collaboration with the people designing and building your work."
+              eyebrow={t.process.eyebrow}
+              title={t.process.title}
+              description={t.process.description}
             />
           </div>
 
@@ -164,12 +167,12 @@ export default function Process() {
             )}
 
             <ol className="space-y-12">
-              {PROCESS_STEPS.map((step, index) => (
+              {steps.map((step, index) => (
                 <ProcessStep
                   key={step.number}
                   step={step}
                   index={index}
-                  total={PROCESS_STEPS.length}
+                  total={steps.length}
                   progress={smoothProgress}
                   prefersReducedMotion={prefersReducedMotion}
                 />

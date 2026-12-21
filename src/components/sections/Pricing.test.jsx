@@ -2,43 +2,52 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { BookingProvider } from '../../context/BookingContext'
+import { LanguageProvider } from '../../context/LanguageContext'
 import Pricing from './Pricing'
 
 describe('Pricing', () => {
-  it('shows Project-Based tiers by default and switches to Monthly Retainer on toggle', async () => {
+  it('shows Website Packages in IDR by default and switches to Monthly Care on toggle', async () => {
     const user = userEvent.setup()
 
     render(
-      <BookingProvider>
-        <Pricing />
-      </BookingProvider>
+      <LanguageProvider initialLang="id">
+        <BookingProvider>
+          <Pricing />
+        </BookingProvider>
+      </LanguageProvider>
     )
 
-    expect(screen.getByText('$2,500')).toBeInTheDocument()
-    expect(screen.getByText('Most Popular')).toBeInTheDocument()
+    expect(screen.getByText('Rp 750.000')).toBeInTheDocument()
+    expect(screen.getByText('Rp 1.600.000')).toBeInTheDocument()
+    expect(screen.getByText('Rp 2.900.000')).toBeInTheDocument()
+    expect(screen.getByText('Paling Populer')).toBeInTheDocument()
 
-    const retainerBtn = screen.getByRole('button', { name: 'Monthly Retainer' })
-    await user.click(retainerBtn)
+    const maintenanceBtn = screen.getByRole('button', { name: 'Maintenance Bulanan' })
+    await user.click(maintenanceBtn)
 
-    expect(await screen.findByText('$1,800')).toBeInTheDocument()
-    expect(screen.getAllByText('/month').length).toBeGreaterThanOrEqual(1)
-    expect(screen.getByText('Most Popular')).toBeInTheDocument()
+    expect(await screen.findByText('Rp 300.000')).toBeInTheDocument()
+    expect(screen.getByText('Rp 500.000')).toBeInTheDocument()
+    expect(screen.getByText('Rp 700.000')).toBeInTheDocument()
+    expect(screen.getAllByText('/bln').length).toBeGreaterThanOrEqual(1)
   })
 
-  it('triggers booking callback with preset budget when clicking Growth CTA', async () => {
+  it('triggers booking callback with preset budget and service when clicking form CTA', async () => {
     const user = userEvent.setup()
     const onSelectTier = vi.fn()
 
     render(
-      <BookingProvider>
-        <Pricing onSelectTier={onSelectTier} />
-      </BookingProvider>
+      <LanguageProvider initialLang="id">
+        <BookingProvider>
+          <Pricing onSelectTier={onSelectTier} />
+        </BookingProvider>
+      </LanguageProvider>
     )
 
-    await user.click(screen.getByRole('button', { name: 'Book Growth Sprint' }))
+    const formButtons = screen.getAllByRole('button', { name: /konsultasi via form/i })
+    await user.click(formButtons[1])
     expect(onSelectTier).toHaveBeenCalledWith({
-      budget: '$5k - $10k',
-      service: 'Brand Identity Systems',
+      budget: 'tier-compro',
+      service: 'company-profile',
     })
   })
 })

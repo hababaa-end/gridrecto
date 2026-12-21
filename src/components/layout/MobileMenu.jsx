@@ -1,15 +1,22 @@
 import { useRef } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, X } from 'lucide-react'
-import { NAV_LINKS, STUDIO_EMAIL } from '../../data/navigation'
+import { ArrowUpRight, MessageCircle, X } from 'lucide-react'
+import { buildWhatsAppUrl, getDefaultWhatsAppMessage, SITE_CONFIG } from '../../config/site'
+import { useLanguage } from '../../context/useLanguage'
+import { getNavLinks } from '../../data/navigation'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
 import { EASE_EDITORIAL } from '../../lib/motion'
 import Button from '../ui/Button'
+import LanguageSwitcher from '../ui/LanguageSwitcher'
 
 export default function MobileMenu({ isOpen, onClose, onStartProject }) {
   const menuRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
+  const { lang, t } = useLanguage()
+
+  const navLinks = getNavLinks(lang)
+  const waHref = buildWhatsAppUrl(getDefaultWhatsAppMessage(lang))
 
   useLockBodyScroll(isOpen)
   useFocusTrap(menuRef, isOpen, onClose)
@@ -22,35 +29,39 @@ export default function MobileMenu({ isOpen, onClose, onStartProject }) {
           id="mobile-navigation"
           role="dialog"
           aria-modal="true"
-          aria-label="Mobile navigation"
+          aria-label={t.nav.mobileAria}
           tabIndex={-1}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: prefersReducedMotion ? 0.01 : 0.25, ease: EASE_EDITORIAL }}
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-ink/95 px-6 pb-10 pt-6 backdrop-blur-2xl md:hidden outline-none"
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-ink/95 px-6 pb-10 pt-6 backdrop-blur-2xl md:hidden outline-none"
         >
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
             <a
               href="#top"
               onClick={onClose}
-              aria-label="GridRecto home"
+              aria-label={t.nav.homeAria}
               className="font-display text-2xl font-bold tracking-tight text-fg"
             >
               GRID<span className="text-lime">.</span>
             </a>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close navigation menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-surface text-fg transition-colors hover:border-lime hover:text-lime cursor-pointer"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
+
+            <div className="flex items-center gap-2.5">
+              <LanguageSwitcher compact />
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t.nav.closeMenuAria}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-surface text-fg transition-colors hover:border-lime hover:text-lime cursor-pointer"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
-          <nav aria-label="Mobile links" className="my-auto flex flex-col gap-5 py-8">
-            {NAV_LINKS.map((link, index) => (
+          <nav aria-label={t.nav.mobileLinksAria} className="my-auto flex flex-col gap-4 py-6">
+            {navLinks.map((link, index) => (
               <motion.a
                 key={link.id}
                 href={link.href}
@@ -62,7 +73,7 @@ export default function MobileMenu({ isOpen, onClose, onStartProject }) {
                   delay: prefersReducedMotion ? 0 : 0.05 * index,
                   ease: EASE_EDITORIAL,
                 }}
-                className="group flex items-center justify-between border-b border-white/10 pb-4 font-display text-4xl font-bold tracking-tight text-fg transition-colors hover:text-lime"
+                className="group flex items-center justify-between border-b border-white/10 pb-3.5 font-display text-3xl font-bold tracking-tight text-fg transition-colors hover:text-lime"
               >
                 <span>{link.label}</span>
                 <ArrowUpRight
@@ -73,9 +84,21 @@ export default function MobileMenu({ isOpen, onClose, onStartProject }) {
             ))}
           </nav>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             <Button
               variant="primary"
+              size="lg"
+              href={waHref}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="w-full"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              {t.hero.primaryCta}
+            </Button>
+
+            <Button
+              variant="outline"
               size="lg"
               className="w-full"
               onClick={() => {
@@ -83,15 +106,16 @@ export default function MobileMenu({ isOpen, onClose, onStartProject }) {
                 onStartProject()
               }}
             >
-              Start a Project
+              {t.nav.cta}
             </Button>
-            <p className="text-center text-sm text-muted">
-              Or email us directly at{' '}
+
+            <p className="pt-1 text-center text-xs text-muted">
+              {t.nav.mobileContactLead}{' '}
               <a
-                href={`mailto:${STUDIO_EMAIL}`}
+                href={`mailto:${SITE_CONFIG.email}`}
                 className="text-fg underline decoration-white/25 underline-offset-4 hover:text-lime"
               >
-                {STUDIO_EMAIL}
+                {SITE_CONFIG.email}
               </a>
             </p>
           </div>

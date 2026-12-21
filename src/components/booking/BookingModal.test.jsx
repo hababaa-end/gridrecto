@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { BookingProvider } from '../../context/BookingContext'
 import { useBooking } from '../../context/useBooking'
+import { LanguageProvider } from '../../context/LanguageContext'
 import * as submitModule from '../../lib/submitBooking'
 import Pricing from '../sections/Pricing'
 import BookingModal from './BookingModal'
@@ -16,19 +17,27 @@ function ModalTrigger({ options }) {
   )
 }
 
+function Providers({ children, lang = 'id' }) {
+  return (
+    <LanguageProvider initialLang={lang}>
+      <BookingProvider>{children}</BookingProvider>
+    </LanguageProvider>
+  )
+}
+
 describe('BookingModal', () => {
   it('shows and focuses error summary when submitted empty', async () => {
     const user = userEvent.setup()
 
     render(
-      <BookingProvider>
+      <Providers>
         <ModalTrigger />
         <BookingModal />
-      </BookingProvider>
+      </Providers>
     )
 
     await user.click(screen.getByRole('button', { name: 'Open Booking' }))
-    await user.click(screen.getByRole('button', { name: /send inquiry/i }))
+    await user.click(screen.getByRole('button', { name: /kirim brief konsultasi/i }))
 
     const alert = await screen.findByRole('alert')
     expect(alert).toBeInTheDocument()
@@ -42,48 +51,50 @@ describe('BookingModal', () => {
       .mockResolvedValueOnce({ ok: true })
 
     render(
-      <BookingProvider>
+      <Providers>
         <ModalTrigger />
         <BookingModal />
-      </BookingProvider>
+      </Providers>
     )
 
     await user.click(screen.getByRole('button', { name: 'Open Booking' }))
 
-    await user.type(screen.getByLabelText(/full name/i), 'Alex Morgan')
-    await user.type(screen.getByLabelText(/work email/i), 'alex@studio.co')
-    await user.selectOptions(screen.getByLabelText(/service/i), 'Digital Product Design')
-    await user.click(screen.getByRole('button', { name: '$5k - $10k' }))
+    await user.type(screen.getByLabelText(/nama lengkap/i), 'Budi Santoso')
+    await user.type(screen.getByLabelText(/alamat email/i), 'budi@bisnisanda.com')
+    await user.type(screen.getByLabelText(/nomor whatsapp/i), '081234567890')
+    await user.selectOptions(screen.getByLabelText(/jenis website/i), 'company-profile')
+    await user.click(screen.getByRole('button', { name: /Mulai Rp 1\.600\.000/i }))
     await user.type(
-      screen.getByLabelText(/project details/i),
-      'Looking to rebuild our SaaS marketing site and core product onboarding.'
+      screen.getByLabelText(/ceritakan kebutuhan website/i),
+      'Kami butuh website company profile rapi untuk usaha katering di Jakarta.'
     )
 
-    await user.click(screen.getByRole('button', { name: /send inquiry/i }))
+    await user.click(screen.getByRole('button', { name: /kirim brief konsultasi/i }))
 
     await waitFor(() => {
       expect(submitSpy).toHaveBeenCalledTimes(1)
     })
     expect(
-      await screen.findByText(/Thanks, Alex\. You're on our calendar shortlist\./i)
+      await screen.findByText(/Terima kasih, Budi\. Brief Anda sudah kami terima\./i)
     ).toBeInTheDocument()
 
     submitSpy.mockRestore()
   })
 
-  it('prefills budget when opened from Growth pricing card', async () => {
+  it('prefills budget when opened from Company Profile pricing card', async () => {
     const user = userEvent.setup()
 
     render(
-      <BookingProvider>
+      <Providers>
         <Pricing />
         <BookingModal />
-      </BookingProvider>
+      </Providers>
     )
 
-    await user.click(screen.getByRole('button', { name: 'Book Growth Sprint' }))
+    const formButtons = screen.getAllByRole('button', { name: /konsultasi via form/i })
+    await user.click(formButtons[1])
 
-    const budgetBtn = await screen.findByRole('button', { name: '$5k - $10k' })
+    const budgetBtn = await screen.findByRole('button', { name: /Mulai Rp 1\.600\.000/i })
     expect(budgetBtn).toHaveAttribute('aria-pressed', 'true')
   })
 })

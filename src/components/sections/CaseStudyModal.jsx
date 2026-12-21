@@ -1,11 +1,13 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import { useBooking } from '../../context/useBooking'
+import { useLanguage } from '../../context/useLanguage'
 import Button from '../ui/Button'
 import Modal from '../ui/Modal'
 import SmartImage from '../ui/SmartImage'
 
 export default function CaseStudyModal({ study, isOpen, onClose }) {
   const { openBooking } = useBooking()
+  const { t } = useLanguage()
 
   const handleSimilarProject = () => {
     const presetService = study?.servicePreset || ''
@@ -25,7 +27,7 @@ export default function CaseStudyModal({ study, isOpen, onClose }) {
           <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10">
             <SmartImage
               src={study.image}
-              alt={`${study.client} case study showcase`}
+              alt={`${study.client} showcase`}
               fallback={study.fallback}
               eager
             />
@@ -36,9 +38,12 @@ export default function CaseStudyModal({ study, isOpen, onClose }) {
           </div>
 
           <div className="p-6 sm:p-8 md:p-10">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-medium tracking-wider uppercase text-muted">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium tracking-wider uppercase text-muted">
               <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-fg">
                 {study.year}
+              </span>
+              <span className="rounded-full border border-lime/30 bg-lime/10 px-3 py-1 text-lime">
+                {study.isConcept ? t.work.demoBadge : t.work.clientBadge}
               </span>
               <span>{study.category}</span>
             </div>
@@ -54,7 +59,7 @@ export default function CaseStudyModal({ study, isOpen, onClose }) {
             <div className="mt-8 grid grid-cols-1 gap-6 border-t border-white/10 pt-8 md:grid-cols-2">
               <div>
                 <h4 className="text-xs font-semibold tracking-[0.16em] uppercase text-lime">
-                  The Challenge
+                  {t.work.modalChallenge}
                 </h4>
                 <p className="mt-3 text-sm leading-relaxed text-fg/90 sm:text-base">
                   {study.challenge}
@@ -62,7 +67,7 @@ export default function CaseStudyModal({ study, isOpen, onClose }) {
               </div>
               <div>
                 <h4 className="text-xs font-semibold tracking-[0.16em] uppercase text-lime">
-                  The Solution
+                  {t.work.modalSolution}
                 </h4>
                 <p className="mt-3 text-sm leading-relaxed text-fg/90 sm:text-base">
                   {study.solution}
@@ -72,7 +77,7 @@ export default function CaseStudyModal({ study, isOpen, onClose }) {
 
             <div className="mt-8">
               <h4 className="text-xs font-semibold tracking-[0.16em] uppercase text-muted">
-                Deliverables
+                {t.work.modalDeliverables}
               </h4>
               <div className="mt-3 flex flex-wrap gap-2">
                 {study.deliverables.map((item) => (
@@ -98,13 +103,25 @@ export default function CaseStudyModal({ study, isOpen, onClose }) {
             </div>
 
             <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm text-muted">
-                Planning something in this space? Let us scope it together.
-              </p>
-              <Button variant="primary" size="md" onClick={handleSimilarProject}>
-                Start a Similar Project
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
+              <p className="text-sm text-muted">{t.work.modalCtaHint}</p>
+              <div className="flex flex-wrap items-center gap-3">
+                {study.liveUrl && (
+                  <Button
+                    variant="outline"
+                    size="md"
+                    href={study.liveUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    {t.work.modalLivePreview}
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                )}
+                <Button variant="primary" size="md" onClick={handleSimilarProject}>
+                  {t.work.modalCtaButton}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </div>
             </div>
           </div>
         </div>
